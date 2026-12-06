@@ -1,11 +1,21 @@
 # Features and their tests
 
-Every feature of this repository and the tests that check it.
-`python3 scripts/test-all.py` runs them and checks that every row names a
-test that exists. A new feature or plugin comes with its tests and a row
-here, in the same pull request. How the Tests column is written, and what
-goes into `tests/suite.json`, is on the Testing page of OxiGuitar's manual
-(docs/manual/src/testing.md in the OxiGuitar repository).
+Everything the Power Tab plugin does, and the tests that check it. The test names are the ones `cargo test` prints; a `stage:` is a step of `scripts/test-all.py`. The script fails when a feature here names no test, or names a test that doesn't exist, so a new feature gets its row and its tests in the same pull request (the [Testing](testing.md) page says how to run them, on your own files too).
 
-| Feature | Tests |
-| --- | --- |
+Many of the tests use Power Tab Editor 2's own test files (`fixtures/powertab-editor/`, GPL-3.0-or-later, with their notice).
+
+| Feature | What it does | Tests |
+| --- | --- | --- |
+| Recognises Power Tab files | A file starting with `ptab`, versions 1.0 to 1.7; anything else is refused. | `contract::its_signature_recognises_power_tab_files_only`, `corpus::power_tab_files_are_recognised_by_their_contents`, `ptb::tests::what_is_not_a_power_tab_file` |
+| Reads the file as stored | MFC lists, counts and strings (Windows-1252 texts), and every object of both scores, as Power Tab Editor 2 reads them. | `stream::tests::numbers_are_little_endian`, `stream::tests::strings_are_windows_1252`, `stream::tests::lists_skip_class_tags_and_refuse_impossible_counts`, `ptb::tests::time_signatures`, `ptb::tests::keys`, `ptb::tests::notation_offsets_have_a_sign`, `powertab_editor_files::every_file_reads` |
+| The song's details | Title, artist, release, composer, lyricist, transcriber, copyright and notes; the arranger and the lyrics among the notices. | `powertab_editor_files::the_song_header` |
+| Guitars as tracks | Each guitar that plays is a track with its name, sound, tuning, capo, volume and pan; guitar-ins put it on a staff (or the rhythm slashes) from their position on; music no guitar plays goes to muted tracks of its own. | `powertab_editor_files::guitars_are_tracks`, `powertab_editor_files::guitar_ins_put_guitars_on_staves`, `powertab_editor_files::staves_clefs_and_dynamics` |
+| Bars and what they share | Barlines, time and key signatures, rehearsal signs, repeats, alternate endings, directions, tempo markers with triplet feel, multibar rests. | `powertab_editor_files::barlines_signatures_and_rehearsal_signs`, `powertab_editor_files::alternate_endings`, `powertab_editor_files::directions`, `powertab_editor_files::tempo_markers`, `powertab_editor_files::positions`, `time::tests::rests_fill_the_bar` |
+| Notes and their effects | Durations, dots and tuplets, rests, grace notes, both voices; bends, whammy dives, slides, hammer-ons, vibrato, harmonics, trills, octave marks, volume swells, accents, palm mutes, let ring, pick strokes and arpeggios. | `powertab_editor_files::notes`, `powertab_editor_files::bends`, `powertab_editor_files::tremolo_bars`, `powertab_editor_files::volume_swells`, `powertab_editor_files::beat_marks`, `beats::tests::bends_are_curves_in_cents`, `beats::tests::whammy_dives_go_down`, `beats::tests::swells`, `beats::tests::artificial_harmonics_sound_above_the_note` |
+| Chords, dynamics and texts | Chord names (with diagrams where the score has one), dynamics on the tracks playing their staff, floating text on the beat below it. | `powertab_editor_files::chord_names`, `powertab_editor_files::chord_diagrams`, `powertab_editor_files::floating_text`, `chord::tests::names`, `chord::tests::variations_spell_the_key_with_the_next_letter` |
+| The guitar and bass scores joined | Side by side when they have the same bars; written out as they play when they repeat differently, the shorter one resting to the end. | `merge::tests::alike_scores_are_side_by_side`, `merge::tests::scores_that_repeat_differently_are_written_out`, `powertab_editor_files::multibar_rests_of_both_scores` |
+| Names what it leaves out | Each kind of loss once, counted, in the import log. | `log::tests::one_entry_per_kind_counted` |
+| Damaged files | Files cut short or with bytes changed are refused or read, never a panic. | `damaged_files::files_cut_short_are_errors`, `damaged_files::files_with_bytes_changed_never_panic` |
+| Your Power Tab files | Every Power Tab file of the corpus reads into a score that holds together and crosses the plugin interface unchanged. | `corpus::every_corpus_power_tab_file_reads` |
+| Through the newest OxiGuitar | Every corpus file named `.ptb` is recognised by the newest OxiGuitar release's `oxiguitar-cli` (the runner reads files through the core only for plugins that write; the corpus test above reads each). | `stage:corpus through the core` |
+| A working plugin file | The `.oxp` file keeps the plugin contract, with this repository's SDK version and with the newest release of OxiGuitar. | `contract::the_plugin_file_keeps_the_contract`, `oxiguitar_plugin_checks::the_manifest_matches_the_plugin`, `stage:contract (latest core)` |

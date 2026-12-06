@@ -1,0 +1,71 @@
+# oxiguitar-powertab: the Power Tab format plugin for OxiGuitar (#384). One
+# plugin file, powertab.oxp, reading the files of Power Tab Editor 1.0 to
+# 1.7 (.ptb), the ones Ultimate Guitar and other sites still host. It
+# doesn't write them (docs/design.md).
+[package]
+name = "oxiguitar-powertab-plugin"
+description = "The OxiGuitar format plugin for Power Tab files: reads Power Tab Editor's .ptb files."
+# 0.0.0 until the first release: the Release button makes it 0.1.0.
+version = "0.0.0"
+edition = "2024"
+# Rust from rustup, raised only when something needs it (CONTRIBUTING.md).
+rust-version = "1.99"
+license = "GPL-3.0-or-later"
+authors = ["Mateus Rocha de Paula", "The OxiGuitar contributors"]
+repository = "https://github.com/mateusrdp/oxiguitar-powertab"
+homepage = "https://github.com/mateusrdp/oxiguitar-powertab"
+publish = false
+
+[lib]
+# An ordinary library for tests, and powertab.oxp when built with
+# `--features oxp --crate-type cdylib` (build-oxp.sh, oxiguitar-plugin-test).
+crate-type = ["lib"]
+
+[features]
+oxp = []
+
+[dependencies]
+# OxiGuitar's SDK and score model, by git: interface 3.2 (OxiGuitar
+# 0.28.0). Nothing of OxiGuitar's is on crates.io. The reader reads into the
+# core's model and converts it for the plugin interface.
+oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.28.0" }
+oxiguitar-model = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.28.0", features = ["wire"] }
+# The order OxiGuitar plays bars in (repeats, endings, jumps): when the
+# guitar and bass scores of a file repeat differently, both are written out
+# in that order before they are joined (docs/design.md).
+oxiguitar-play = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.28.0" }
+# No Rust library reads .ptb files, so the format is our own code, ported
+# from Power Tab Editor 2's reader (GPL-3.0-or-later). Texts are in the
+# Windows code page Power Tab Editor 1.7 wrote them in.
+encoding_rs = "0.8"
+
+[dev-dependencies]
+# The contract suite (tests/contract.rs): builds the .oxp file and checks it
+# through OxiGuitar's own plugin host.
+oxiguitar-plugin-test = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.28.0" }
+serde_json = "1"
+
+# Plugins deny `unsafe` rather than forbid it: `export_plugin!` allows it on
+# the two attributes it generates, and nowhere else.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unreachable_pub = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.release]
+# Small files. Keep the default `panic = "unwind"`: a panic is then caught
+# and the plugin withdrawn instead of closing OxiGuitar.
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[workspace]
+# The fuzz target (nightly Rust, see fuzz/README.md) has a workspace and
+# lock file of its own.
+exclude = ["fuzz"]

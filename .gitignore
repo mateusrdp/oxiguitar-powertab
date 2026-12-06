@@ -3,7 +3,6 @@
 
 # The private test corpus is never committed.
 *.tar.gz
-/corpus/files/
 
 # Editors and systems
 .idea/
@@ -13,3 +12,12 @@
 Thumbs.db
 
 /dist/
+
+# The private test corpus, unpacked for local tests.
+/corpus/
+
+# The built manual
+/docs/manual/book/
+
+# A local test corpus (OXIGUITAR_CORPUS is the other way to give one).
+/corpus/files/
