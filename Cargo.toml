@@ -1,10 +1,10 @@
 # oxiguitar-powertab: the Power Tab format plugin for OxiGuitar (#384). One
 # plugin file, powertab.oxp, reading the files of Power Tab Editor 1.0 to
-# 1.7 (.ptb), the ones Ultimate Guitar and other sites still host. It
-# doesn't write them (docs/design.md).
+# 1.7 (.ptb), the ones Ultimate Guitar and other sites still host, and
+# writing them in 1.7's form (docs/design.md).
 [package]
 name = "oxiguitar-powertab-plugin"
-description = "The OxiGuitar format plugin for Power Tab files: reads Power Tab Editor's .ptb files."
+description = "The OxiGuitar format plugin for Power Tab files: reads and writes Power Tab Editor's .ptb files."
 # 0.0.0 until the first release: the Release button makes it 0.1.0.
 version = "0.0.0"
 edition = "2024"

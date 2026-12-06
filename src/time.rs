@@ -20,13 +20,13 @@ pub(crate) fn value(duration: u8) -> Option<NoteValue> {
     })
 }
 
-/// Rests that together last a bar of `time`, longest first: a whole rest
-/// in 4/4, a dotted half in 3/4, a half and an eighth in 5/8. Power Tab's
-/// time signatures count in halves to sixty-fourths, so a bar is always
+/// Rests that together last a bar of `time`, longest first, in the values
+/// Power Tab has (whole to sixty-fourth): a whole rest in 4/4, a dotted
+/// half in 3/4, a half and an eighth in 5/8, a dotted whole, a whole and a
+/// quarter in 11/4. Time signatures count in powers of two, so a bar is always
 /// made of plain or dotted values.
 pub(crate) fn rests(time: TimeSignature) -> Vec<Beat> {
-    const VALUES: [NoteValue; 8] = [
-        NoteValue::DoubleWhole,
+    const VALUES: [NoteValue; 7] = [
         NoteValue::Whole,
         NoteValue::Half,
         NoteValue::Quarter,
@@ -84,6 +84,14 @@ mod tests {
         assert_eq!(
             lengths(&rests(t(5, 8))),
             [(NoteValue::Half, 0), (NoteValue::Eighth, 0)]
+        );
+        assert_eq!(
+            lengths(&rests(t(11, 4))),
+            [
+                (NoteValue::Whole, 1),
+                (NoteValue::Whole, 0),
+                (NoteValue::Quarter, 0)
+            ]
         );
         assert!(rests(t(4, 4)).iter().all(|b| b.kind == BeatKind::Rest));
     }

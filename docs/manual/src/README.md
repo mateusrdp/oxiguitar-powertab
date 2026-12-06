@@ -1,8 +1,8 @@
 # Power Tab plugin
 
-This plugin lets OxiGuitar open songs made in Power Tab Editor. Sites such as Ultimate Guitar still host a lot of tabs in this format, and with the plugin they open like any other score: you can view them, play them, edit them and save them as Guitar Pro, MusicXML or any other format OxiGuitar writes.
+This plugin lets OxiGuitar open and save songs in Power Tab Editor's format. Sites such as Ultimate Guitar still host a lot of tabs in this format, and with the plugin they open like any other score: you can view them, play them, edit them and save them as Guitar Pro, MusicXML or any other format OxiGuitar writes.
 
-It reads `.ptb` files. It doesn't write them, and it makes no sound.
+It reads `.ptb` files and writes them as Power Tab Editor 1.7 did, so what you save opens in Power Tab Editor, Power Tab Editor 2 and TuxGuitar. It makes no sound.
 
 ## What Power Tab Editor is
 

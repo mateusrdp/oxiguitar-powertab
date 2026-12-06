@@ -136,6 +136,166 @@ pub(crate) fn name(chord: ChordName) -> String {
     out
 }
 
+/// The Power Tab key (0 for C … 11 for B) and variation of a note name
+/// such as "F#" or "Ebb": the variation says which letter spells it, as
+/// [`spell`] reads it back. The rest of `text` after the name.
+fn parse_note(text: &str) -> Option<(u8, u8, &str)> {
+    const NATURAL: [i8; 7] = [0, 2, 4, 5, 7, 9, 11];
+    let mut chars = text.chars();
+    let first = chars.next()?;
+    let letter = LETTERS.iter().position(|&l| l == first)? as u8;
+    let mut rest = chars.as_str();
+    let mut alter = 0i8;
+    loop {
+        if let Some(r) = rest
+            .strip_prefix('#')
+            .or_else(|| rest.strip_prefix('\u{266f}'))
+        {
+            alter += 1;
+            rest = r;
+        } else if let Some(r) = rest.strip_prefix('x') {
+            alter += 2;
+            rest = r;
+        } else if let Some(r) = rest
+            .strip_prefix('b')
+            .or_else(|| rest.strip_prefix('\u{266d}'))
+            // "b" before a digit is an alteration of the chord ("C7b9"),
+            // not of the note: only taken right after the letter.
+            .filter(|_| alter <= 0)
+        {
+            alter -= 1;
+            rest = r;
+        } else {
+            break;
+        }
+        if alter.abs() > 2 {
+            return None;
+        }
+    }
+    let key = (NATURAL[usize::from(letter)] + alter).rem_euclid(12) as u8;
+    let variation = (0..3u8).find(|&v| spell(key, v) == (letter, alter))?;
+    Some((key, variation, rest))
+}
+
+/// The chord name a text names, when it is one Power Tab can hold: a
+/// tonic, one of its fourteen formulas (extended to 9, 11 or 13), its
+/// modifications (sus2, sus4, add2 … #5) and a bass note, in brackets or
+/// not, or "N.C.". The names [`name`] writes, and the usual spellings
+/// besides ("dim", "aug", "min", "-", "M7", "m(maj7)", "sus").
+pub(crate) fn parse(text: &str) -> Option<ChordName> {
+    let text = text.trim();
+    let (text, brackets) = match text.strip_prefix('(').and_then(|t| t.strip_suffix(')')) {
+        Some(inner) => (inner.trim(), true),
+        None => (text, false),
+    };
+    let flags = if brackets { 0x20 } else { 0 };
+    if text == "N.C." || text == "NC" {
+        return Some(ChordName {
+            key: 0x1101,
+            formula: 0x10 | flags,
+            modifications: 0,
+            extra: 0,
+        });
+    }
+    let (tonic, tonic_variation, mut rest) = parse_note(text)?;
+    // Formulas and extensions, longest first: (text, formula, extension).
+    const FORMULAS: [(&str, u8, u16); 34] = [
+        ("m(maj7)", 12, 0),
+        ("m/maj7", 12, 0),
+        ("mmaj7", 12, 0),
+        ("m7b5", 13, 0),
+        ("maj13", 8, 0x04),
+        ("maj11", 8, 0x02),
+        ("maj9", 8, 0x01),
+        ("maj7", 8, 0),
+        ("dim7", 11, 0),
+        ("aug7", 10, 0),
+        ("m13", 9, 0x04),
+        ("m11", 9, 0x02),
+        ("m9", 9, 0x01),
+        ("m7", 9, 0),
+        ("m6", 6, 0),
+        ("M7", 8, 0),
+        ("°7", 11, 0),
+        ("+7", 10, 0),
+        ("dim", 3, 0),
+        ("aug", 2, 0),
+        ("min", 1, 0),
+        ("13", 7, 0x04),
+        ("11", 7, 0x02),
+        ("9", 7, 0x01),
+        ("7", 7, 0),
+        ("6", 5, 0),
+        ("5", 4, 0),
+        ("°", 3, 0),
+        ("+", 2, 0),
+        ("m", 1, 0),
+        ("-", 1, 0),
+        ("maj", 0, 0),
+        ("M", 0, 0),
+        ("", 0, 0),
+    ];
+    let (formula, mut modifications) = FORMULAS.iter().find_map(|&(t, f, m)| {
+        let r = rest.strip_prefix(t)?;
+        // "m" must not be the start of "maj".
+        (!(t == "m" && r.starts_with("aj"))).then(|| {
+            rest = r;
+            (f, m)
+        })
+    })?;
+    const MODIFICATIONS: [(&str, u16); 18] = [
+        ("sus2", 0x4000),
+        ("sus4", 0x8000),
+        ("sus", 0x8000),
+        ("add2", 0x08),
+        ("add4", 0x10),
+        ("add6", 0x20),
+        ("add9", 0x40),
+        ("add11", 0x80),
+        ("b13", 0x2000),
+        ("#11", 0x1000),
+        ("+11", 0x1000),
+        ("b9", 0x400),
+        ("#9", 0x800),
+        ("+9", 0x800),
+        ("b5", 0x100),
+        ("#5", 0x200),
+        ("+5", 0x200),
+        ("-5", 0x100),
+    ];
+    let mut bass = (tonic, tonic_variation);
+    loop {
+        rest = rest.trim_start_matches(['(', ')', ',', ' ']);
+        if rest.is_empty() {
+            break;
+        }
+        if let Some(r) = rest.strip_prefix('/') {
+            let (key, variation, r) = parse_note(r)?;
+            bass = (key, variation);
+            rest = r;
+            continue;
+        }
+        // Longest first, so add11 isn't read as add1 and 1.
+        let mut matched: Vec<&(&str, u16)> = MODIFICATIONS
+            .iter()
+            .filter(|(t, _)| rest.starts_with(t))
+            .collect();
+        matched.sort_by_key(|(t, _)| std::cmp::Reverse(t.len()));
+        let &(t, bit) = *matched.first()?;
+        modifications |= bit;
+        rest = &rest[t.len()..];
+    }
+    Some(ChordName {
+        key: (u16::from(tonic_variation) << 12)
+            | (u16::from(tonic) << 8)
+            | (u16::from(bass.1) << 4)
+            | u16::from(bass.0),
+        formula: formula | flags,
+        modifications,
+        extra: 0,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -160,6 +320,47 @@ mod tests {
         assert_eq!(spell(1, 2), (1, -1), "D flat");
         assert_eq!(spell(0, 0), (6, 1), "B sharp");
         assert_eq!(spell(11, 2), (0, -1), "C flat");
+    }
+
+    #[test]
+    fn names_read_back() {
+        for name in [
+            "Am",
+            "G9",
+            "Asus2",
+            "C/F",
+            "(F#maj7add9#11/Bb)",
+            "N.C.",
+            "Ebm7b5",
+            "Bb7b9",
+            "Dm/maj7",
+            "C+",
+            "C°7",
+            "F#m11",
+            "Gadd9",
+            "D5",
+            "Cmaj13",
+            "E7#9",
+        ] {
+            let c = parse(name).unwrap_or_else(|| panic!("{name}"));
+            assert_eq!(self::name(c), name);
+        }
+        // The usual other spellings.
+        assert_eq!(parse("Cdim").map(self::name).as_deref(), Some("C°"));
+        assert_eq!(
+            parse("Cm(maj7)").map(self::name).as_deref(),
+            Some("Cm/maj7")
+        );
+        assert_eq!(parse("C7sus").map(self::name).as_deref(), Some("C7sus4"));
+        assert_eq!(
+            parse("Cmaj7(#11)").map(self::name).as_deref(),
+            Some("Cmaj7#11")
+        );
+        assert_eq!(parse("Cmin").map(self::name).as_deref(), Some("Cm"));
+        // What Power Tab can't hold.
+        for name in ["", "H7", "C7alt", "Cmaj7#13", "X"] {
+            assert!(parse(name).is_none(), "{name}");
+        }
     }
 
     #[test]

@@ -2,7 +2,7 @@
 
 One target, run with [cargo-fuzz](https://github.com/rust-fuzz/cargo-fuzz) on nightly Rust from this folder:
 
-- `read`: any bytes as a Power Tab file. An error or a score that holds together, never a panic.
+- `read`: any bytes as a Power Tab file. An error or a score that holds together, never a panic; a score that reads is written and read again.
 
 ```sh
 cargo install cargo-fuzz

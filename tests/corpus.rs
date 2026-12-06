@@ -5,7 +5,8 @@
 //! `corpus/files/`; never committed): every Power Tab file in it,
 //! recognised by its contents as the manifest's signature does (it starts
 //! with "ptab"), reads into a score that holds together and crosses the
-//! plugin interface unchanged. Any other file is left alone. `cargo test
+//! plugin interface unchanged, and written back it settles: the second
+//! trip reads as the first. Any other file is left alone. `cargo test
 //! --test corpus -- --nocapture`; with no corpus it checks nothing (unless
 //! `OXIGUITAR_CORPUS_REQUIRED` is set).
 
@@ -35,6 +36,15 @@ fn reads(data: &[u8]) -> Result<Outcome, String> {
     let crossed = wire::from_wire(read.score).map_err(|e| e.to_string())?;
     if crossed != score {
         return Err("the score changes crossing the plugin interface".into());
+    }
+    let trip = |s: &oxiguitar_model::Score| {
+        oxiguitar_powertab_plugin::read_score(&oxiguitar_powertab_plugin::write_score(s).0)
+            .map(|(s, _)| s)
+    };
+    let first = trip(&score).map_err(|e| format!("written, it doesn't read back: {e}"))?;
+    let second = trip(&first)?;
+    if second != first {
+        return Err("written twice, it doesn't settle".into());
     }
     Ok(Outcome::Passed)
 }

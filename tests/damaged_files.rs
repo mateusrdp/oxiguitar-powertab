@@ -3,7 +3,7 @@
 
 //! Damaged files: every fixture cut short at every length and with bytes
 //! changed thousands of times reads as a score or an error, never a panic
-//! (FMT-1). The fuzz target (`fuzz/`) does the same for as long as it is
+//! (FMT-1); what reads also writes, without a panic. The fuzz target (`fuzz/`) does the same for as long as it is
 //! let run, on nightly Rust.
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -23,13 +23,20 @@ fn fixtures() -> Vec<(String, Vec<u8>)> {
     out
 }
 
-/// Reads `data`; a score that reads must hold together.
+/// Reads `data`; a score that reads must hold together, and write as a
+/// file that reads.
 fn survives(data: &[u8]) -> Result<(), String> {
     match catch_unwind(AssertUnwindSafe(|| {
-        oxiguitar_powertab_plugin::read_score(data).map(|(s, _)| s)
+        let score = oxiguitar_powertab_plugin::read_score(data).map(|(s, _)| s)?;
+        score.check_structure()?;
+        let written = oxiguitar_powertab_plugin::write_score(&score).0;
+        oxiguitar_powertab_plugin::read_score(&written)
+            .map(|_| ())
+            .map_err(|e| format!("written, it doesn't read back: {e}"))
     })) {
         Err(_) => Err("panicked".to_owned()),
-        Ok(Ok(score)) => score.check_structure(),
+        Ok(Ok(())) => Ok(()),
+        Ok(Err(e)) if e.contains("written") => Err(e),
         Ok(Err(_)) => Ok(()),
     }
 }

@@ -227,6 +227,11 @@ pub(crate) fn part(score: &ptb::Score, name: &str, idle: bool, log: &mut Log) ->
     floating_texts(score, &bars, &mut tracks);
 
     out.tracks = tracks.into_iter().map(|t| t.track).collect();
+    for track in &mut out.tracks {
+        for staff in &mut track.staves {
+            loudness(staff);
+        }
+    }
     Part {
         score: out,
         tempo_set,
@@ -1052,6 +1057,46 @@ fn chord_texts(
                 .and_then(|v| v.beats.get_mut(beat))
             {
                 beat.chord = Some(id);
+            }
+        }
+    }
+}
+
+/// Gives every note the loudness of the dynamic in force when it is
+/// struck: a dynamic holds, on the staff, until the next. The first voice
+/// carries them; the others follow it by time.
+fn loudness(staff: &mut Staff) {
+    let mut current = Dynamic::default();
+    for bar in &mut staff.bars {
+        let at_start = current;
+        // The first voice's changes, by when they happen.
+        let mut changes: Vec<(Ratio, Dynamic)> = Vec::new();
+        for (vi, voice) in bar.voices.iter_mut().enumerate() {
+            let mut at = Ratio::ZERO;
+            for beat in &mut voice.beats {
+                let heard = if vi == 0 {
+                    if let Some(d) = beat.effects.dynamic {
+                        current = d;
+                        changes.push((at, d));
+                    }
+                    current
+                } else {
+                    changes
+                        .iter()
+                        .rev()
+                        .find(|(t, _)| *t <= at)
+                        .map_or(at_start, |(_, d)| *d)
+                };
+                for note in &mut beat.notes {
+                    note.dynamic = heard;
+                }
+                if beat.grace.is_none() {
+                    at = beat
+                        .duration
+                        .length()
+                        .and_then(|l| at.checked_add(l))
+                        .unwrap_or(at);
+                }
             }
         }
     }

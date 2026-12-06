@@ -9,4 +9,4 @@
 ## Assumptions
 
 - Your files come from Power Tab Editor 1.0 to 1.7 (`.ptb`).
-- You save what you edit in another format OxiGuitar writes.
+- What you save as Power Tab fits Power Tab: up to six tracks, no drums (see [How to use it](use-cases.md)).

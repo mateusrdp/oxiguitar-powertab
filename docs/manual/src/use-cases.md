@@ -12,7 +12,16 @@
 
 Anything the plugin couldn't bring across is listed in the footer at the bottom of the window when the file opens.
 
-To keep your changes, save with **File → Save As…** in a format OxiGuitar writes, such as Guitar Pro (`.gp`). Power Tab files can't be saved.
+## Save as a Power Tab file
+
+**File → Save As…** and pick Power Tab (`.ptb`). Power Tab holds less than OxiGuitar, so before saving OxiGuitar lists what won't fit and asks whether to keep it in a `.oxg` file beside the song or to leave it out. What to expect:
+
+- **Six tracks at most.** Power Tab has a guitar score and a bass score, each with three staves. Basses go in the bass score, everything else in the guitar score, while there is room; drum tracks can't be saved.
+- **Two voices, seven strings, whole notes to sixty-fourths**, and only the first staff of a track (a piano's left hand is left out).
+- **Lines of music.** Bars are laid out four to a line, or as many as each line holds in Design Mode, fewer where the notes are dense.
+- **Chord names** are kept when Power Tab can spell them (it knows fourteen kinds of chord and sixteen alterations); dynamics, texts, tempo changes and triplet feel are kept too.
+
+A file saved, opened and saved again comes back the same.
 
 ## What you'll see
 

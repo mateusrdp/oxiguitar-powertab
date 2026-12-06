@@ -17,8 +17,11 @@
 //! turned into 1.7's form while reading, as Power Tab Editor 2 does.
 //!
 //! The fonts and page settings after the two scores are not read: nothing
-//! in OxiGuitar's score holds them.
+//! in OxiGuitar's score holds them. [`write`] writes a file back in 1.7's
+//! form, as Power Tab Editor 2's `Serialize` functions do, with Power Tab
+//! Editor's default fonts and settings.
 
+use crate::out::Out;
 use crate::stream::{Result, Stream};
 
 /// "ptab", the first four bytes of every Power Tab file.
@@ -76,6 +79,8 @@ pub(crate) struct Score {
 /// A guitar (a player): its sound and its tuning.
 #[derive(Debug, Default)]
 pub(crate) struct Guitar {
+    /// Its number in the score, from 0: the bit guitar-ins name it by.
+    pub(crate) number: u8,
     pub(crate) description: String,
     /// General MIDI program.
     pub(crate) preset: u8,
@@ -155,6 +160,7 @@ pub(crate) struct FloatingText {
 pub(crate) struct Rect {
     pub(crate) left: i32,
     pub(crate) top: i32,
+    pub(crate) right: i32,
     pub(crate) bottom: i32,
 }
 
@@ -269,7 +275,7 @@ pub(crate) struct System {
 
 /// A barline, with the key and time signatures and rehearsal sign that
 /// start at it.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug)]
 pub(crate) struct Barline {
     pub(crate) position: u8,
     pub(crate) data: u8,
@@ -279,8 +285,26 @@ pub(crate) struct Barline {
     pub(crate) rehearsal_text: String,
 }
 
-const KEY_SHOWN: u8 = 0x10;
-const KEY_MINOR: u8 = 0x40;
+/// A rehearsal sign that isn't set.
+pub(crate) const NO_REHEARSAL_SIGN: i8 = 0x7f;
+
+impl Default for Barline {
+    /// A plain barline at position 0, in C major, 4/4, with no rehearsal
+    /// sign.
+    fn default() -> Self {
+        Barline {
+            position: 0,
+            data: 0,
+            key: 0,
+            time: TimeSignature::default(),
+            rehearsal_letter: NO_REHEARSAL_SIGN,
+            rehearsal_text: String::new(),
+        }
+    }
+}
+
+pub(crate) const KEY_SHOWN: u8 = 0x10;
+pub(crate) const KEY_MINOR: u8 = 0x40;
 
 /// The barline kinds.
 pub(crate) const BAR_DOUBLE: u8 = 1;
@@ -329,12 +353,17 @@ impl Barline {
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct TimeSignature {
     pub(crate) data: u32,
+    /// The beats the metronome counts in a bar.
+    pub(crate) pulses: u8,
 }
 
 impl Default for TimeSignature {
     /// 4/4, as Power Tab Editor's default.
     fn default() -> Self {
-        TimeSignature { data: 0x1a01_8000 }
+        TimeSignature {
+            data: 0x1a01_8000,
+            pulses: 4,
+        }
     }
 }
 
@@ -489,6 +518,7 @@ pub(crate) const POS_TRIPLET_FEEL: u32 = 0x6_0000;
 pub(crate) const POS_LET_RING: u32 = 0x8_0000;
 pub(crate) const POS_FERMATA: u32 = 0x10_0000;
 pub(crate) const POS_GROUP_START: u32 = 0x20_0000;
+pub(crate) const POS_GROUP_MIDDLE: u32 = 0x40_0000;
 pub(crate) const POS_GROUP_END: u32 = 0x80_0000;
 
 /// The kinds of a position's complex symbols.
@@ -721,7 +751,7 @@ fn read_score(s: &mut Stream<'_>, version: u16) -> Result<Score> {
 }
 
 fn read_guitar(s: &mut Stream<'_>) -> Result<Guitar> {
-    let _number = s.u8()?;
+    let number = s.u8()?;
     let description = s.string()?;
     let preset = s.u8()?;
     let initial_volume = s.u8()?;
@@ -733,6 +763,7 @@ fn read_guitar(s: &mut Stream<'_>) -> Result<Guitar> {
     let data = s.u8()?;
     let notes = s.small_list(Stream::u8)?;
     Ok(Guitar {
+        number,
         description,
         preset,
         initial_volume,
@@ -743,11 +774,12 @@ fn read_guitar(s: &mut Stream<'_>) -> Result<Guitar> {
 }
 
 fn read_rect(s: &mut Stream<'_>) -> Result<Rect> {
-    let left = s.i32()?;
-    let top = s.i32()?;
-    let _right = s.i32()?;
-    let bottom = s.i32()?;
-    Ok(Rect { left, top, bottom })
+    Ok(Rect {
+        left: s.i32()?,
+        top: s.i32()?,
+        right: s.i32()?,
+        bottom: s.i32()?,
+    })
 }
 
 /// A font setting: name, size, weight, italic, underline, strikeout and
@@ -848,11 +880,11 @@ fn read_barline(s: &mut Stream<'_>, version: u16) -> Result<Barline> {
         position: s.u8()?,
         data: s.u8()?,
         key: s.u8()?,
-        time: TimeSignature { data: s.u32()? },
-        rehearsal_letter: {
-            let _pulses = s.u8()?;
-            s.i8()?
+        time: TimeSignature {
+            data: s.u32()?,
+            pulses: s.u8()?,
         },
+        rehearsal_letter: s.i8()?,
         rehearsal_text: s.string()?,
     })
 }
@@ -954,6 +986,185 @@ fn read_position(s: &mut Stream<'_>) -> Result<Position> {
     })
 }
 
+/// Writes `doc` as a Power Tab Editor 1.7 file: a song, with Power Tab
+/// Editor's default fonts, tablature line spacing and fades. Texts are in
+/// Windows-1252 (the caller names what it can't hold).
+pub(crate) fn write(doc: &Document) -> Vec<u8> {
+    let mut o = Out::new();
+    o.bytes(MARKER);
+    o.u16(VERSION_1_7);
+    let h = &doc.header;
+    // A song.
+    o.u8(0);
+    // What it holds: a guitar score (1), a bass score (2).
+    let [guitar, bass] = &doc.scores;
+    o.u8(u8::from(!guitar.guitars.is_empty()) | (u8::from(!bass.guitars.is_empty()) << 1));
+    o.string(&h.title);
+    o.string(&h.artist);
+    if h.release.is_empty() {
+        // Not released.
+        o.u8(3);
+    } else {
+        // Released on an album: its title, no year, not live.
+        o.u8(0);
+        o.u8(2);
+        o.string(&h.release);
+        o.u16(0);
+        o.u8(0);
+    }
+    // The author is known.
+    o.u8(0);
+    o.string(&h.composer);
+    o.string(&h.lyricist);
+    o.string(&h.arranger);
+    o.string(&h.guitar_transcriber);
+    o.string(&h.bass_transcriber);
+    o.string(&h.copyright);
+    o.string(&h.lyrics);
+    o.string(&h.guitar_notes);
+    o.string(&h.bass_notes);
+    for score in &doc.scores {
+        write_score(&mut o, score);
+    }
+    // The chord names', tablature numbers' and lyrics' fonts.
+    for face in ["Arial", "Times New Roman", "Times New Roman"] {
+        write_font(&mut o, face);
+    }
+    // Tablature line spacing, fade in and fade out.
+    o.i32(9);
+    o.u32(0);
+    o.u32(0);
+    o.into_bytes()
+}
+
+/// A font as Power Tab Editor 1.7 saves its defaults: 8 points, normal
+/// weight, black.
+fn write_font(o: &mut Out, face: &str) {
+    o.string(face);
+    o.i32(8);
+    o.i32(400);
+    o.bytes(&[0, 0, 0]);
+    o.u32(0);
+}
+
+fn write_rect(o: &mut Out, r: &Rect) {
+    o.i32(r.left);
+    o.i32(r.top);
+    o.i32(r.right);
+    o.i32(r.bottom);
+}
+
+fn write_chord_name(o: &mut Out, c: &ChordName) {
+    o.u16(c.key);
+    o.u8(c.formula);
+    o.u16(c.modifications);
+    o.u8(c.extra);
+}
+
+fn write_symbol(o: &mut Out, s: &SystemSymbol) {
+    o.u16(s.system);
+    o.u8(s.position);
+    o.u32(s.data);
+}
+
+fn write_score(o: &mut Out, score: &Score) {
+    o.list("CGuitar", &score.guitars, |o, g| {
+        o.u8(g.number);
+        o.string(&g.description);
+        o.u8(g.preset);
+        o.u8(g.initial_volume);
+        o.u8(g.pan);
+        // Reverb, chorus, tremolo and phaser.
+        o.bytes(&[0, 0, 0, 0]);
+        o.u8(g.capo);
+        // The tuning's name, its notation offset and sharps, its notes.
+        o.string("");
+        o.u8(g.tuning.data);
+        o.small_list(&g.tuning.notes, Out::u8);
+    });
+    o.list("CChordDiagram", &score.chord_diagrams, |o, d| {
+        write_chord_name(o, &d.name);
+        o.u8(d.top_fret);
+        o.small_list(&d.frets, Out::u8);
+    });
+    o.list("CFloatingText", &score.floating_texts, |o, t| {
+        o.string(&t.text);
+        write_rect(o, &t.rect);
+        // Aligned left.
+        o.u8(1);
+        write_font(o, "Times New Roman");
+    });
+    o.list("CGuitarIn", &score.guitar_ins, |o, g| {
+        o.u16(g.system);
+        o.u8(g.staff);
+        o.u8(g.position);
+        o.u16(g.data);
+    });
+    o.list("CTempoMarker", &score.tempo_markers, |o, t| {
+        write_symbol(o, &t.symbol);
+        o.string(&t.description);
+    });
+    o.list("CDynamic", &score.dynamics, |o, d| {
+        o.u16(d.system);
+        o.u8(d.staff);
+        o.u8(d.position);
+        o.u16(d.data);
+    });
+    o.list("CSectionSymbol", &score.alternate_endings, write_symbol);
+    o.list("CSection", &score.systems, write_system);
+}
+
+fn write_barline(o: &mut Out, b: &Barline) {
+    o.u8(b.position);
+    o.u8(b.data);
+    o.u8(b.key);
+    o.u32(b.time.data);
+    o.u8(b.time.pulses);
+    o.i8(b.rehearsal_letter);
+    o.string(&b.rehearsal_text);
+}
+
+fn write_system(o: &mut Out, system: &System) {
+    write_rect(o, &system.rect);
+    o.u8(system.end_bar.data);
+    o.u8(system.position_spacing);
+    // Rhythm slash spacing above and below, extra spacing.
+    o.bytes(&[0, 0, 0]);
+    write_barline(o, &system.start_bar);
+    o.list("CDirection", &system.directions, |o, d| {
+        o.u8(d.position);
+        o.small_list(&d.symbols, Out::u16);
+    });
+    o.list("CChordText", &system.chord_texts, |o, c| {
+        o.u8(c.position);
+        write_chord_name(o, &c.name);
+    });
+    o.list("CRhythmSlash", &system.rhythm_slashes, |o, r| {
+        o.u8(r.position);
+        o.u8(r.beaming);
+        o.u32(r.data);
+    });
+    o.list("CStaff", &system.staves, |o, staff| {
+        o.u8(staff.data);
+        // Power Tab Editor's default spacing above and below the staves.
+        o.bytes(&[9, 9, 0, 0]);
+        for voice in &staff.voices {
+            o.list("CPosition", voice, |o, p| {
+                o.u8(p.position);
+                o.u16(p.beaming);
+                o.u32(p.data);
+                o.small_list(&p.complex, Out::u32);
+                o.list("CLineData", &p.notes, |o, n| {
+                    o.u8(n.string_data);
+                    o.u16(n.simple);
+                    o.small_list(&n.complex, Out::u32);
+                });
+            });
+        }
+    });
+    o.list("CMusicBar", &system.barlines, write_barline);
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -965,9 +1176,13 @@ mod tests {
         // 5/8: four (five less one) in the top bits, 3 (2 to the 3rd) below.
         let t = TimeSignature {
             data: (4 << 27) | (3 << 24),
+            pulses: 5,
         };
         assert_eq!((t.beats(), t.beat_value()), (5, 8));
-        let cut = TimeSignature { data: 0x80_0000 };
+        let cut = TimeSignature {
+            data: 0x80_0000,
+            pulses: 2,
+        };
         assert_eq!((cut.beats(), cut.beat_value()), (2, 2));
     }
 
@@ -994,6 +1209,27 @@ mod tests {
         };
         assert_eq!(t(0x04).notation_offset(), 2);
         assert_eq!(t(0x84).notation_offset(), -2);
+    }
+
+    #[test]
+    fn what_is_written_reads_back_the_same() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/powertab-editor");
+        for entry in std::fs::read_dir(dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.extension().is_none_or(|e| e != "ptb") {
+                continue;
+            }
+            let first = read(&std::fs::read(&path).unwrap()).unwrap();
+            let written = write(&first);
+            let second = read(&written).unwrap();
+            assert_eq!(
+                format!("{first:?}"),
+                format!("{second:?}"),
+                "{}",
+                path.display()
+            );
+            assert_eq!(write(&second), written, "{}", path.display());
+        }
     }
 
     #[test]

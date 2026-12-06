@@ -2,15 +2,16 @@
 // Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
 
 //! The Power Tab format plugin (`powertab.oxp`, id `oxiguitar.powertab`):
-//! reads the files of Power Tab Editor 1.0 to 1.7 (`.ptb`), mateusrdp/
-//! oxiguitar#384.
+//! reads the files of Power Tab Editor 1.0 to 1.7 (`.ptb`) and writes
+//! them in 1.7's form, mateusrdp/oxiguitar#384.
 //!
 //! No Rust library reads them, so the reader is ported from Power Tab
 //! Editor 2's (GPL-3.0-or-later): `ptb` reads the file as it is stored,
 //! `convert` turns each of its two scores (guitar and bass) into
-//! OxiGuitar's, and `merge` joins them. Writing is not offered: Power Tab
-//! Editor is no longer developed, and every program that opens these files
-//! also opens what OxiGuitar writes. The host recognises the files from
+//! OxiGuitar's, and `merge` joins them. `write` lays OxiGuitar's score out
+//! as Power Tab's (systems, staves, positions) and `ptb` writes it in 1.7's
+//! form, which Power Tab Editor 1.7 and 2, TuxGuitar and Guitar Pro open.
+//! The host recognises the files from
 //! the signature in `manifest.json` (they start with "ptab"), without
 //! loading the plugin. Design and decisions: `docs/design.md`.
 
@@ -19,12 +20,16 @@ mod chord;
 mod convert;
 mod log;
 mod merge;
+mod out;
 mod ptb;
 mod stream;
 mod time;
+mod write;
 
 use oxiguitar_model::{Score, ScoreInfo, wire};
-use oxiguitar_plugin::{Error, ErrorKind, FormatReader, Host, Plugin, Read};
+use oxiguitar_plugin::{
+    Error, ErrorKind, FormatReader, FormatWriter, Host, LogEntry, Plugin, Read, Written, score,
+};
 
 /// The id of Power Tab files in `manifest.json`.
 pub const PTB: &str = "ptb";
@@ -40,7 +45,7 @@ pub fn read(data: &[u8]) -> Result<Read, Error> {
 
 /// Reads a Power Tab file into OxiGuitar's own score, with its import log:
 /// what [`read`] sends, before it crosses the plugin interface.
-pub fn read_score(data: &[u8]) -> Result<(Score, Vec<oxiguitar_plugin::LogEntry>), String> {
+pub fn read_score(data: &[u8]) -> Result<(Score, Vec<LogEntry>), String> {
     let document = ptb::read(data)?;
     let [guitar, bass] = &document.scores;
     // Guitars no staff has are left out; a file with no music keeps them
@@ -60,6 +65,21 @@ pub fn read_score(data: &[u8]) -> Result<(Score, Vec<oxiguitar_plugin::LogEntry>
     score.info = info(&document.header);
     score.check_structure()?;
     Ok((score, log.into_entries()))
+}
+
+/// Writes `score` as a Power Tab file, with what the file can't hold.
+pub fn write(score: &score::Score) -> Result<Written, Error> {
+    let score = wire::from_wire(score.clone()).map_err(|e| invalid(e.to_string()))?;
+    let (data, losses) = write_score(&score);
+    Ok(Written { data, losses })
+}
+
+/// Writes OxiGuitar's own score as a Power Tab file, with what it can't
+/// hold: what [`write()`] does once the score has crossed the plugin
+/// interface.
+pub fn write_score(score: &Score) -> (Vec<u8>, Vec<LogEntry>) {
+    let (data, log) = write::write(score);
+    (data, log.into_entries())
 }
 
 /// The header's texts in OxiGuitar's: the arranger and the lyrics, which
@@ -113,6 +133,16 @@ impl Plugin for PowerTab {
 
     fn reader(&self, format: &str) -> Option<&dyn FormatReader> {
         (format == PTB).then_some(self as &dyn FormatReader)
+    }
+
+    fn writer(&self, format: &str) -> Option<&dyn FormatWriter> {
+        (format == PTB).then_some(self as &dyn FormatWriter)
+    }
+}
+
+impl FormatWriter for PowerTab {
+    fn write(&self, score: &score::Score) -> Result<Written, Error> {
+        write(score)
     }
 }
 

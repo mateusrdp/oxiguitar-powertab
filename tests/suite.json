@@ -5,6 +5,6 @@
   ],
   "corpus": {
     "uses": true,
-    "through_core": {"extensions": ["ptb"]}
+    "through_core": {"extensions": ["ptb"], "write_as": ["ptb"], "readers": ["guitarpro"]}
   }
 }
