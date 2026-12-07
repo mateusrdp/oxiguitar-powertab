@@ -1,0 +1,21 @@
+Power Tab Editor 2's test files
+===============================
+
+The files in this folder are Power Tab Editor 2's, copied unchanged from
+its repository, github.com/powertab/powertabeditor, at commit
+e3e46867b9cb85bb3206ee89118b074987184dc5 (1 Dec 2026), folder
+test/formats/powertab_old/data/: alternate_endings.ptb, barlines.ptb,
+bends.ptb, chord_diagrams.ptb, chordtext.ptb, directions.ptb,
+floating_text.ptb, guitar_ins.ptb, guitars.ptb, merge_multibar_rests.ptb,
+notes.ptb, positions.ptb, song_header.ptb, staves.ptb, tempo_markers.ptb,
+tremolo_bars.ptb and volume_swells.ptb.
+
+Power Tab Editor 2 is copyright Cameron White and its contributors and is
+released under the GNU General Public License, version 3 or later (its
+COPYING file), as this plugin is. These files are distributed here under
+that licence, whose text is in this repository's LICENSE.
+
+OxiGuitar's tests read them to check that its Power Tab plugin reads what
+Power Tab Editor 2's own tests say they hold
+(tests/powertab_editor_files.rs), that damaged copies of them are refused
+without a panic (tests/damaged_files.rs), and to seed the fuzzer.

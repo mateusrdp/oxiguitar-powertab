@@ -1,5 +1,10 @@
 {
   "repository": "mateusrdp/oxiguitar-powertab",
-  "plugins": [],
-  "stages": []
+  "plugins": [
+    {"name": "powertab", "package": "oxiguitar-powertab-plugin", "library": "oxiguitar_powertab_plugin"}
+  ],
+  "corpus": {
+    "uses": true,
+    "through_core": {"extensions": ["ptb"], "write_as": ["ptb"], "readers": ["guitarpro"]}
+  }
 }

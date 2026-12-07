@@ -1,0 +1,24 @@
+{
+  "interface": "3.2",
+  "id": "oxiguitar.powertab",
+  "name": "Power Tab",
+  "version": "0.0.0",
+  "description": "Reads and writes Power Tab Editor's files (.ptb).",
+  "authors": ["Mateus Rocha de Paula", "The OxiGuitar contributors"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/mateusrdp/oxiguitar-powertab",
+  "manual": "https://mateusrdp.github.io/oxiguitar-powertab/",
+  "formats": [
+    {
+      "id": "ptb",
+      "name": "Power Tab",
+      "extensions": ["ptb"],
+      "media_types": ["application/x-ptb"],
+      "read": true,
+      "write": true,
+      "signatures": [
+        { "text": "ptab" }
+      ]
+    }
+  ]
+}
