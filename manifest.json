@@ -2,7 +2,7 @@
   "interface": "3.2",
   "id": "oxiguitar.powertab",
   "name": "Power Tab",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Reads and writes Power Tab Editor's files (.ptb).",
   "authors": ["Mateus Rocha de Paula", "The OxiGuitar contributors"],
   "license": "GPL-3.0-or-later",

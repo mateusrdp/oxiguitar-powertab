@@ -183,7 +183,7 @@ dependencies = [
 
 [[package]]
 name = "oxiguitar-powertab-fuzz"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "libfuzzer-sys",
  "oxiguitar-powertab-plugin",
@@ -191,7 +191,7 @@ dependencies = [
 
 [[package]]
 name = "oxiguitar-powertab-plugin"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "encoding_rs",
  "oxiguitar-model",
