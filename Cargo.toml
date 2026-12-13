@@ -29,7 +29,7 @@ oxp = []
 # 0.28.0 and later), the SDK of 0.29.0, whose manifests may name their
 # manual. Nothing of OxiGuitar's is on crates.io. The reader reads into the
 # core's model and converts it for the plugin interface.
-oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.0" }
+oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.2" }
 oxiguitar-model = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.0", features = ["wire"] }
 # The order OxiGuitar plays bars in (repeats, endings, jumps): when the
 # guitar and bass scores of a file repeat differently, both are written out
