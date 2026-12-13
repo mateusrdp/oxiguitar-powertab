@@ -34,7 +34,7 @@ oxiguitar-model = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29
 # The order OxiGuitar plays bars in (repeats, endings, jumps): when the
 # guitar and bass scores of a file repeat differently, both are written out
 # in that order before they are joined (docs/design.md).
-oxiguitar-play = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.0" }
+oxiguitar-play = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.2" }
 # No Rust library reads .ptb files, so the format is our own code, ported
 # from Power Tab Editor 2's reader (GPL-3.0-or-later). Texts are in the
 # Windows code page Power Tab Editor 1.7 wrote them in.
