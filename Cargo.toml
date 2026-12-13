@@ -30,7 +30,7 @@ oxp = []
 # manual. Nothing of OxiGuitar's is on crates.io. The reader reads into the
 # core's model and converts it for the plugin interface.
 oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.0" }
-oxiguitar-model = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.0", features = ["wire"] }
+oxiguitar-model = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.2", features = ["wire"] }
 # The order OxiGuitar plays bars in (repeats, endings, jumps): when the
 # guitar and bass scores of a file repeat differently, both are written out
 # in that order before they are joined (docs/design.md).

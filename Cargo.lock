@@ -554,7 +554,7 @@ dependencies = [
  "libc",
  "libloading",
  "object",
- "oxiguitar-plugin-api",
+ "oxiguitar-plugin-api 3.3.0 (git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.0)",
  "serde_json",
  "tar",
 ]
@@ -563,8 +563,13 @@ dependencies = [
 name = "oxiguitar-model"
 version = "0.29.0"
 source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.0#16cd3df78b95c70b3ab8830c0e166269c93672ef"
+
+[[package]]
+name = "oxiguitar-model"
+version = "0.29.2"
+source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.2#2bd9d6f74b3ef42d660cd86d888c51c7db8918ec"
 dependencies = [
- "oxiguitar-plugin-api",
+ "oxiguitar-plugin-api 3.3.0 (git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.2)",
 ]
 
 [[package]]
@@ -572,8 +577,8 @@ name = "oxiguitar-play"
 version = "0.29.0"
 source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.0#16cd3df78b95c70b3ab8830c0e166269c93672ef"
 dependencies = [
- "oxiguitar-model",
- "oxiguitar-plugin-api",
+ "oxiguitar-model 0.29.0",
+ "oxiguitar-plugin-api 3.3.0 (git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.0)",
  "rtrb",
 ]
 
@@ -582,7 +587,7 @@ name = "oxiguitar-plugin"
 version = "3.3.0"
 source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.0#16cd3df78b95c70b3ab8830c0e166269c93672ef"
 dependencies = [
- "oxiguitar-plugin-api",
+ "oxiguitar-plugin-api 3.3.0 (git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.0)",
  "serde_json",
 ]
 
@@ -590,6 +595,17 @@ dependencies = [
 name = "oxiguitar-plugin-api"
 version = "3.3.0"
 source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.0#16cd3df78b95c70b3ab8830c0e166269c93672ef"
+dependencies = [
+ "miniz_oxide",
+ "postcard",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "oxiguitar-plugin-api"
+version = "3.3.0"
+source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.2#2bd9d6f74b3ef42d660cd86d888c51c7db8918ec"
 dependencies = [
  "miniz_oxide",
  "postcard",
@@ -613,7 +629,7 @@ name = "oxiguitar-powertab-plugin"
 version = "0.1.0"
 dependencies = [
  "encoding_rs",
- "oxiguitar-model",
+ "oxiguitar-model 0.29.2",
  "oxiguitar-play",
  "oxiguitar-plugin",
  "oxiguitar-plugin-test",
