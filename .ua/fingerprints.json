@@ -1,0 +1,4709 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "41ba87b27b20b69f61fe8c31369e539185ff18be",
+  "generatedAt": "2026-12-14T15:48:08.298Z",
+  "files": {
+    ".gitattributes": {
+      "filePath": ".gitattributes",
+      "contentHash": "eefa491232344657464cbc8813e5ba6738950f1c9309ae151d71e1daf2b7ff80",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    ".github/dependabot.yml": {
+      "filePath": ".github/dependabot.yml",
+      "contentHash": "b0ddef8a72c67cb34f232072cfcc4add23a82cc793edf2e71d5820bc98bc809b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    ".github/pull_request_template.md": {
+      "filePath": ".github/pull_request_template.md",
+      "contentHash": "c47f34a75288774376f03a880fd7d180746f6034a5e345700913de091adc3f5f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/ci.yml": {
+      "filePath": ".github/workflows/ci.yml",
+      "contentHash": "1bcb24be05091638f04b1961aa181e1de741780402b5a7521dc459088f30504d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 175,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/docs.yml": {
+      "filePath": ".github/workflows/docs.yml",
+      "contentHash": "bd77ed2ab9ea310b3913d5e2f4368699f7a2d8795f6f1ce3a150a924c5187db7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 90,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/fuzz.yml": {
+      "filePath": ".github/workflows/fuzz.yml",
+      "contentHash": "d32f9f68aaa71ae63a42ec3178d0ba964114b0ef18077acad42577ad6198c65a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 68,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/publish.yml": {
+      "filePath": ".github/workflows/publish.yml",
+      "contentHash": "739e11d15849733e27b52e1de86f88759bcde31eb06a94660069dd328f4a6f9c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/release.yml": {
+      "filePath": ".github/workflows/release.yml",
+      "contentHash": "2a8beac2dfc472e0a8f345bda2917230314551b11753ff91d1763e716c75cfe3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": false
+    },
+    "CHANGELOG.md": {
+      "filePath": "CHANGELOG.md",
+      "contentHash": "74ca1597b7ccd548e7aae506a98fa9da9e6ba66f19071d5979884226c3033c48",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": false
+    },
+    "CLAUDE.md": {
+      "filePath": "CLAUDE.md",
+      "contentHash": "27ae5ad4992662905bd5a1cb0036cd9d6cfede9e9c9342a65cd9df02a4af16ea",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "CONTRIBUTING.md": {
+      "filePath": "CONTRIBUTING.md",
+      "contentHash": "c2dfd0b33870e580f3da1bccae58c09bb61763025c629f7f2eb1ab616c291a8c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "Cargo.toml": {
+      "filePath": "Cargo.toml",
+      "contentHash": "666e71f7d292d70f6cf6061dfe99a222e88f79299838a17de01931d5953f74ee",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 73,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "460283c45e7398657d279036e92b648760f8b1c867eae7624a09b9615cd5a192",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 78,
+      "hasStructuralAnalysis": false
+    },
+    "build-oxp.sh": {
+      "filePath": "build-oxp.sh",
+      "contentHash": "58429a16910e36af6037d4d982cd88428fb623eb6485715385a242044b3c8bd5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 78,
+      "hasStructuralAnalysis": false
+    },
+    "clippy.toml": {
+      "filePath": "clippy.toml",
+      "contentHash": "f47870687bec93d43189402220733f9f496cb22ec33914d2c35c4dc65c3ffa11",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "deny.toml": {
+      "filePath": "deny.toml",
+      "contentHash": "e3533f4749ad3b5cc1868bf4a1ac96a33af22c34c142249de95883fda9e27bd7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 65,
+      "hasStructuralAnalysis": false
+    },
+    "docs/design.md": {
+      "filePath": "docs/design.md",
+      "contentHash": "0af5081cf9a639ffef437c6d8f0e2ee1b60289e05e2ad56fbd2f066904e42bad",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 72,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/book.toml": {
+      "filePath": "docs/manual/book.toml",
+      "contentHash": "23d97edc18ae75b7403faca38954a7bd03f30486300a78b7486e1e7a7a0f74ba",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/README.md": {
+      "filePath": "docs/manual/src/README.md",
+      "contentHash": "214449ffc42c21297d651b2b3101e94e47b14a18eb0e352035145da194418dfa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/SUMMARY.md": {
+      "filePath": "docs/manual/src/SUMMARY.md",
+      "contentHash": "dde041e00b97bdc585c7f06cbfb395e802e291938e12629086b61340a4d62e1d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/credits.md": {
+      "filePath": "docs/manual/src/credits.md",
+      "contentHash": "f791147e31e7b3573afa37e619694bc9e02e6c63740ec6c661225404a780633a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/features.md": {
+      "filePath": "docs/manual/src/features.md",
+      "contentHash": "3e42b2d46a141e64bd0d8f08185585497cbc9730722e23ffa51648e57160ee5a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/how-it-works.md": {
+      "filePath": "docs/manual/src/how-it-works.md",
+      "contentHash": "e7ef2e1269533c676dcddf86c35b05197ad36d225dd923199d52ac132aaaf9bc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/install.md": {
+      "filePath": "docs/manual/src/install.md",
+      "contentHash": "2d61dbe6b2239d91a1c037354e60f1ba79b57a46a74a946d187a9c510044f68c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 61,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/requirements.md": {
+      "filePath": "docs/manual/src/requirements.md",
+      "contentHash": "d3d038f7a35045f38a9f1bb8a9d665364bab0e7a5cabeb2e402afea5e6a6e618",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/testing.md": {
+      "filePath": "docs/manual/src/testing.md",
+      "contentHash": "c53090b77c7a580adf2c160b460eb8a243c1f4a222da728952d68f5c146be048",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 62,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/use-cases.md": {
+      "filePath": "docs/manual/src/use-cases.md",
+      "contentHash": "687d9a93f9744f4c64bb0df2d2bc2a2c307e68d9afb4802ed1adfd758f50725c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/NOTICE": {
+      "filePath": "fixtures/powertab-editor/NOTICE",
+      "contentHash": "64a3bac98f0da3a24292814ef4f2ef26feef34cbae0b0e0e5c339f2a81ccaba3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/alternate_endings.ptb": {
+      "filePath": "fixtures/powertab-editor/alternate_endings.ptb",
+      "contentHash": "bf769678ba2049dfb3a53fdf4de4143325716d58a40d36f1def2e392d89a4dbf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/barlines.ptb": {
+      "filePath": "fixtures/powertab-editor/barlines.ptb",
+      "contentHash": "059648ef4cd05ffe773c25ff68171b92be9c80537af624273e020d349e37f075",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/bends.ptb": {
+      "filePath": "fixtures/powertab-editor/bends.ptb",
+      "contentHash": "df230c2ef398585fd64cca4609c4a6d8652938199a6c629dc18ecceca75ba3d9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/chord_diagrams.ptb": {
+      "filePath": "fixtures/powertab-editor/chord_diagrams.ptb",
+      "contentHash": "57b6d14c911556c994f39eeaca951f413eda0348574307cd5bb7a830c736dafa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/chordtext.ptb": {
+      "filePath": "fixtures/powertab-editor/chordtext.ptb",
+      "contentHash": "b56ec1957803b9c045810e13a208b1161b73b11fc45346d08ee93e0175a0d3a0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/directions.ptb": {
+      "filePath": "fixtures/powertab-editor/directions.ptb",
+      "contentHash": "5da6e2bb89bce1a730c444959a33df9a69647491d9cce4dff3d8695ca8d99cc0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/floating_text.ptb": {
+      "filePath": "fixtures/powertab-editor/floating_text.ptb",
+      "contentHash": "9049abade5cb2d787fa4cc85a69a979a75e83ef69c239cd85fdc79d1b6224ebf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/guitar_ins.ptb": {
+      "filePath": "fixtures/powertab-editor/guitar_ins.ptb",
+      "contentHash": "0f881533b4077f43fedb2e03c9225d667688b196bf210a740365abe8bd0643d5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/guitars.ptb": {
+      "filePath": "fixtures/powertab-editor/guitars.ptb",
+      "contentHash": "743223e0d6071da5475f025e28e18ab466784538c4bdc489904270c287ce283f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/merge_multibar_rests.ptb": {
+      "filePath": "fixtures/powertab-editor/merge_multibar_rests.ptb",
+      "contentHash": "fa206f9684c5c13236761723619d75a6515427d9b24873e061159b10fbd415e9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/notes.ptb": {
+      "filePath": "fixtures/powertab-editor/notes.ptb",
+      "contentHash": "8d67d41eaef1967f74f711875ed143d4315fff607d5c1a927268e41525da5e12",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/positions.ptb": {
+      "filePath": "fixtures/powertab-editor/positions.ptb",
+      "contentHash": "7cdd16b04e46ce2140a5c2722865599fd63f33b9e8e1c2189d4da83ce738bf04",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/song_header.ptb": {
+      "filePath": "fixtures/powertab-editor/song_header.ptb",
+      "contentHash": "9328e644951825bb4fc865299bb2c57872a81952763afa3e10e135145e5c6016",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/staves.ptb": {
+      "filePath": "fixtures/powertab-editor/staves.ptb",
+      "contentHash": "1b3dc550eef5a3fd9796947e93a87844ab5c5e8d12f71b72afbe5c1d5e30c7f4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/tempo_markers.ptb": {
+      "filePath": "fixtures/powertab-editor/tempo_markers.ptb",
+      "contentHash": "37074c536e62a6886ed1e85a8b25215a3db1b8758b33a60986bd9f7e095aac6d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/tremolo_bars.ptb": {
+      "filePath": "fixtures/powertab-editor/tremolo_bars.ptb",
+      "contentHash": "d8535698b6fa516013a5f1b24f1ad4442020bb79b37584ad32a123f8db361e07",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/powertab-editor/volume_swells.ptb": {
+      "filePath": "fixtures/powertab-editor/volume_swells.ptb",
+      "contentHash": "47728ce20f5bead0f15ab47e5e7a02794b0071e06384b90e4eaa7de14480ae32",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "fuzz/Cargo.toml": {
+      "filePath": "fuzz/Cargo.toml",
+      "contentHash": "71f07d73271fa7afcbc119c611c214b8d4439e34a0de6fd94beecb8ce9dad921",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": false
+    },
+    "fuzz/README.md": {
+      "filePath": "fuzz/README.md",
+      "contentHash": "c33f9591c9fc719731d44ec1791fa3ee62f353af033c2aff50255e4ec24a9c3a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": false
+    },
+    "fuzz/fuzz_targets/read.rs": {
+      "filePath": "fuzz/fuzz_targets/read.rs",
+      "contentHash": "f0238b57a9f610554255e6ce074f5fbc45798ca92d15bd7cbc3c79cf2449ef1d",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "libfuzzer_sys",
+          "specifiers": [
+            "fuzz_target"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "fuzz/seeds.sh": {
+      "filePath": "fuzz/seeds.sh",
+      "contentHash": "c1004bc459d6ee979976541202028993326a834f74ee85416a883821b8012e2c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": false
+    },
+    "manifest.json": {
+      "filePath": "manifest.json",
+      "contentHash": "9af545cd6c5d64f26b5eeb5d76af30f1751b5800a0da2043fbed8fd5122e1642",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": false
+    },
+    "rustfmt.toml": {
+      "filePath": "rustfmt.toml",
+      "contentHash": "d461d42d0e324e3bd489a46e068794c0358a9f542c90495ed15ee2e581cb66ad",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/apt-install.sh": {
+      "filePath": "scripts/apt-install.sh",
+      "contentHash": "d606561debc45b9bae8a67a795d18331c47808cba1641803251be82707b6b664",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 141,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/test-all.py": {
+      "filePath": "scripts/test-all.py",
+      "contentHash": "374f7453d6246c4fe59ed3d51adc808dacc155e8f821ea4467b71f98dc8d97cb",
+      "functions": [
+        {
+          "name": "resolved",
+          "params": [
+            "cmd",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "run_capture",
+          "params": [
+            "cmd",
+            "cwd",
+            "env",
+            "timeout"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "stream",
+          "params": [
+            "cmd",
+            "out",
+            "env",
+            "on_line",
+            "cwd"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "load_suite",
+          "params": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "host_triple",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "this_os",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "this_arch",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "applies_here",
+          "params": [
+            "item"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "why_not_here",
+          "params": [
+            "item"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "repository",
+          "params": [
+            "suite"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "sha256_of",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "describe_corpus",
+          "params": [
+            "corpus",
+            "out"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "exe_key",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "package_name",
+          "params": [
+            "package_id"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "run_stage",
+          "params": [
+            "stage",
+            "out",
+            "env",
+            "args"
+          ],
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "run_setup",
+          "params": [
+            "step",
+            "out",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "parse_features",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "matches",
+          "params": [
+            "token",
+            "tests"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "check_features",
+          "params": [
+            "path",
+            "tests",
+            "stages"
+          ],
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "version_key",
+          "params": [
+            "tag"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "latest_core_tag",
+          "params": [
+            "out"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "exe",
+          "params": [
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "cargo_target_dir",
+          "params": [
+            "cwd",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "cargo_with_progress",
+          "params": [
+            "cmd",
+            "cwd",
+            "out",
+            "env",
+            "label"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "cache_dir",
+          "params": [],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "prepare_core",
+          "params": [
+            "args",
+            "out",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "core_reads_archives",
+          "params": [
+            "core"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "pack_plugin",
+          "params": [
+            "library",
+            "manifest",
+            "folder",
+            "file"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "build_plugin_files",
+          "params": [
+            "suite",
+            "args",
+            "out",
+            "env",
+            "dest",
+            "archives"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "run_contract",
+          "params": [
+            "core",
+            "files",
+            "out",
+            "env",
+            "needed"
+          ],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "info_text",
+          "params": [
+            "cli",
+            "file",
+            "env",
+            "names"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "plugin_names",
+          "params": [
+            "suite"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "fetch_readers",
+          "params": [
+            "core",
+            "names",
+            "out",
+            "env",
+            "out_dir"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "corpus_through_core",
+          "params": [
+            "core",
+            "plugin_dir",
+            "corpus",
+            "cfg",
+            "out",
+            "env",
+            "out_dir",
+            "ours",
+            "readers"
+          ],
+          "exported": true,
+          "lineCount": 92
+        },
+        {
+          "name": "env_info",
+          "params": [
+            "args",
+            "suite",
+            "corpus_info"
+          ],
+          "exported": true,
+          "lineCount": 37
+        },
+        {
+          "name": "read_corpus_reports",
+          "params": [
+            "report_dir"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "tail",
+          "params": [
+            "lines",
+            "n"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "write_summary",
+          "params": [
+            "path",
+            "info",
+            "stages",
+            "results",
+            "failures",
+            "crashes",
+            "corpus_reports",
+            "features",
+            "log_name",
+            "contract_fails",
+            "hashes"
+          ],
+          "exported": true,
+          "lineCount": 107
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 227
+        }
+      ],
+      "classes": [
+        {
+          "name": "Out",
+          "methods": [
+            "__init__",
+            "stamp",
+            "logline",
+            "section",
+            "say",
+            "_clear_bar",
+            "progress",
+            "end_progress",
+            "close"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 68
+        },
+        {
+          "name": "Cargo",
+          "methods": [
+            "__init__",
+            "_count_lock_packages",
+            "build",
+            "ident",
+            "list_tests",
+            "test_id",
+            "run"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 158
+        }
+      ],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "_dt"
+          ]
+        },
+        {
+          "source": "hashlib",
+          "specifiers": [
+            "hashlib"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "platform",
+          "specifiers": [
+            "platform"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "shutil",
+          "specifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "threading",
+          "specifiers": [
+            "threading"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
+        },
+        {
+          "source": "urllib.error",
+          "specifiers": [
+            "urllib.error"
+          ]
+        },
+        {
+          "source": "urllib.parse",
+          "specifiers": [
+            "urllib.parse"
+          ]
+        },
+        {
+          "source": "urllib.request",
+          "specifiers": [
+            "urllib.request"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "Out",
+        "resolved",
+        "run_capture",
+        "stream",
+        "load_suite",
+        "host_triple",
+        "this_os",
+        "this_arch",
+        "applies_here",
+        "why_not_here",
+        "repository",
+        "sha256_of",
+        "describe_corpus",
+        "exe_key",
+        "package_name",
+        "Cargo",
+        "run_stage",
+        "run_setup",
+        "parse_features",
+        "matches",
+        "check_features",
+        "version_key",
+        "latest_core_tag",
+        "exe",
+        "cargo_target_dir",
+        "cargo_with_progress",
+        "cache_dir",
+        "prepare_core",
+        "core_reads_archives",
+        "pack_plugin",
+        "build_plugin_files",
+        "run_contract",
+        "info_text",
+        "plugin_names",
+        "fetch_readers",
+        "corpus_through_core",
+        "env_info",
+        "read_corpus_reports",
+        "tail",
+        "write_summary",
+        "main"
+      ],
+      "totalLines": 1394,
+      "hasStructuralAnalysis": true
+    },
+    "src/beats.rs": {
+      "filePath": "src/beats.rs",
+      "contentHash": "e1969470613bfadd72cfdefb31be869cefe3af23a72c8afb6ae31d03dccce23f",
+      "functions": [
+        {
+          "name": "ratio",
+          "owner": "",
+          "params": [
+            "num",
+            "den"
+          ],
+          "returnType": "Ratio",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "cents",
+          "owner": "",
+          "params": [
+            "quarter_steps"
+          ],
+          "returnType": "i32",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "curve",
+          "owner": "",
+          "params": [
+            "points"
+          ],
+          "returnType": "Bend",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "bend",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Bend",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "tremolo_bar",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Bend",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "swell",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Fade",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "artificial_harmonic",
+          "owner": "",
+          "params": [
+            "data",
+            "base"
+          ],
+          "returnType": "u8",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "position",
+          "owner": "",
+          "params": [
+            "pos",
+            "log",
+            "place"
+          ],
+          "returnType": "Slot",
+          "exported": true,
+          "lineCount": 67
+        },
+        {
+          "name": "time_value",
+          "owner": "",
+          "params": [
+            "duration",
+            "log",
+            "place"
+          ],
+          "returnType": "NoteValue",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "note",
+          "owner": "",
+          "params": [
+            "note",
+            "pos"
+          ],
+          "returnType": "(Note, Option<Ottava>)",
+          "exported": false,
+          "lineCount": 74
+        },
+        {
+          "name": "fit",
+          "owner": "",
+          "params": [
+            "beat",
+            "source",
+            "strings",
+            "log",
+            "place"
+          ],
+          "exported": true,
+          "lineCount": 37
+        },
+        {
+          "name": "tuplets",
+          "owner": "",
+          "params": [
+            "positions",
+            "slots"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "slashes",
+          "owner": "",
+          "params": [
+            "slashes",
+            "chord_at",
+            "last",
+            "log",
+            "place"
+          ],
+          "returnType": "Vec<Slot>",
+          "exported": true,
+          "lineCount": 107
+        }
+      ],
+      "classes": [
+        {
+          "name": "Slot",
+          "methods": [],
+          "properties": [
+            "index",
+            "beat",
+            "fermata"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "Strings",
+          "methods": [],
+          "properties": [
+            "tuning",
+            "capo"
+          ],
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "imports": [
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Accent",
+            "BeatTechnique",
+            "Bend",
+            "BendPoint",
+            "Duration",
+            "Fade",
+            "GraceKind",
+            "Harmonic",
+            "Note",
+            "NoteValue",
+            "Ottava",
+            "Ratio",
+            "Slide",
+            "StrokeDirection",
+            "Trill",
+            "Tuplet",
+            "Vibrato"
+          ]
+        },
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Beat",
+            "BeatKind"
+          ]
+        },
+        {
+          "source": "crate::log",
+          "specifiers": [
+            "Log"
+          ]
+        },
+        {
+          "source": "crate::ptb",
+          "specifiers": [
+            "self",
+            "Position",
+            "RhythmSlash"
+          ]
+        }
+      ],
+      "exports": [
+        "Slot",
+        "Strings",
+        "position",
+        "fit",
+        "tuplets",
+        "slashes"
+      ],
+      "totalLines": 503,
+      "hasStructuralAnalysis": true
+    },
+    "src/chord.rs": {
+      "filePath": "src/chord.rs",
+      "contentHash": "a91de4080449b782c580eed1d28664657ca139b36a46e5eaa68c184884c05e59",
+      "functions": [
+        {
+          "name": "spell",
+          "owner": "",
+          "params": [
+            "key",
+            "variation"
+          ],
+          "returnType": "(u8, i8)",
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "note_name",
+          "owner": "",
+          "params": [
+            "key",
+            "variation"
+          ],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "name",
+          "owner": "",
+          "params": [
+            "chord"
+          ],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 64
+        },
+        {
+          "name": "parse_note",
+          "owner": "",
+          "params": [
+            "text"
+          ],
+          "returnType": "Option<(u8, u8, &str)>",
+          "exported": false,
+          "lineCount": 37
+        },
+        {
+          "name": "parse",
+          "owner": "",
+          "params": [
+            "text"
+          ],
+          "returnType": "Option<ChordName>",
+          "exported": true,
+          "lineCount": 113
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "crate::ptb",
+          "specifiers": [
+            "ChordName"
+          ]
+        }
+      ],
+      "exports": [
+        "spell",
+        "name",
+        "parse"
+      ],
+      "totalLines": 386,
+      "hasStructuralAnalysis": true
+    },
+    "src/convert.rs": {
+      "filePath": "src/convert.rs",
+      "contentHash": "603517f43052648fa9243a6111e962fdfcaa6f67beed5342bbd19dae969853d5",
+      "functions": [
+        {
+          "name": "active",
+          "owner": "",
+          "params": [
+            "timeline",
+            "index"
+          ],
+          "returnType": "Option<Seat>",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "played",
+          "owner": "",
+          "params": [
+            "timeline"
+          ],
+          "returnType": "Option<Seat>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "holds",
+          "owner": "SourceBar<'_>",
+          "params": [
+            "index"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "part",
+          "owner": "",
+          "params": [
+            "score",
+            "name",
+            "idle",
+            "log"
+          ],
+          "returnType": "Part",
+          "exported": true,
+          "lineCount": 128
+        },
+        {
+          "name": "first_master",
+          "owner": "",
+          "params": [
+            "bars",
+            "system"
+          ],
+          "returnType": "usize",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "layout",
+          "owner": "",
+          "params": [
+            "score"
+          ],
+          "returnType": "Vec<SourceBar<'_>>",
+          "exported": false,
+          "lineCount": 77
+        },
+        {
+          "name": "rhythm_slashes",
+          "owner": "",
+          "params": [
+            "score",
+            "bars",
+            "name",
+            "log"
+          ],
+          "returnType": "Vec<Vec<Slot>>",
+          "exported": false,
+          "lineCount": 40
+        },
+        {
+          "name": "same_chord",
+          "owner": "",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "in_bar",
+          "owner": "",
+          "params": [
+            "slots",
+            "bar"
+          ],
+          "returnType": "impl Iterator<Item = &'s Slot>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "offsets",
+          "owner": "",
+          "params": [
+            "slots"
+          ],
+          "returnType": "Vec<(u8, Ratio)>",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "time_of",
+          "owner": "",
+          "params": [
+            "bar",
+            "index",
+            "slots",
+            "slash_slots"
+          ],
+          "returnType": "Ratio",
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "locate",
+          "owner": "",
+          "params": [
+            "bars",
+            "system",
+            "index"
+          ],
+          "returnType": "Option<usize>",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "master_bars",
+          "owner": "",
+          "params": [
+            "bars",
+            "score",
+            "slots",
+            "slash_slots",
+            "out",
+            "tempo_set",
+            "name",
+            "log"
+          ],
+          "exported": false,
+          "lineCount": 191
+        },
+        {
+          "name": "direction_of",
+          "owner": "",
+          "params": [
+            "kind"
+          ],
+          "returnType": "Option<Direction>",
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "seats",
+          "owner": "",
+          "params": [
+            "score",
+            "bars"
+          ],
+          "returnType": "Vec<Vec<Timeline>>",
+          "exported": false,
+          "lineCount": 38
+        },
+        {
+          "name": "seat",
+          "owner": "",
+          "params": [
+            "seats",
+            "gin"
+          ],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "fill",
+          "owner": "",
+          "params": [
+            "b",
+            "bar",
+            "timeline",
+            "system",
+            "slots",
+            "slash_slots",
+            "out",
+            "log",
+            "name"
+          ],
+          "exported": false,
+          "lineCount": 135
+        },
+        {
+          "name": "standard_tuning",
+          "owner": "",
+          "params": [
+            "strings"
+          ],
+          "returnType": "Vec<u8>",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "orphans",
+          "owner": "",
+          "params": [
+            "score",
+            "bars",
+            "seats",
+            "slots",
+            "slash_slots",
+            "out",
+            "tracks",
+            "log",
+            "name"
+          ],
+          "exported": false,
+          "lineCount": 127
+        },
+        {
+          "name": "beat_at",
+          "owner": "",
+          "params": [
+            "indices",
+            "index"
+          ],
+          "returnType": "usize",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "chord_texts",
+          "owner": "",
+          "params": [
+            "score",
+            "bars",
+            "tracks",
+            "log",
+            "name"
+          ],
+          "exported": false,
+          "lineCount": 57
+        },
+        {
+          "name": "loudness",
+          "owner": "",
+          "params": [
+            "staff"
+          ],
+          "exported": false,
+          "lineCount": 36
+        },
+        {
+          "name": "dynamic_of",
+          "owner": "",
+          "params": [
+            "volume"
+          ],
+          "returnType": "Dynamic",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "dynamics",
+          "owner": "",
+          "params": [
+            "score",
+            "bars",
+            "tracks"
+          ],
+          "exported": false,
+          "lineCount": 29
+        },
+        {
+          "name": "floating_texts",
+          "owner": "",
+          "params": [
+            "score",
+            "bars",
+            "tracks"
+          ],
+          "exported": false,
+          "lineCount": 38
+        }
+      ],
+      "classes": [
+        {
+          "name": "Part",
+          "methods": [],
+          "properties": [
+            "score",
+            "tempo_set"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "Seat",
+          "methods": [],
+          "properties": [
+            "Staff",
+            "Slashes"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "SourceBar",
+          "methods": [],
+          "properties": [
+            "system",
+            "start",
+            "end",
+            "open",
+            "close",
+            "copies",
+            "first"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "VoiceSlots",
+          "methods": [],
+          "properties": [
+            "slots",
+            "sources"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "Building",
+          "methods": [],
+          "properties": [
+            "track",
+            "indices",
+            "seats",
+            "plays"
+          ],
+          "exported": false,
+          "lineCount": 8
+        }
+      ],
+      "imports": [
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Bar",
+            "Beat",
+            "BeatKind",
+            "ChordDiagram",
+            "Clef",
+            "Color",
+            "Direction",
+            "Dynamic",
+            "Fermata",
+            "FermataKind",
+            "Instrument",
+            "KeyMode",
+            "KeySignature",
+            "Marker",
+            "MasterBar",
+            "Mix",
+            "Pitch",
+            "Ratio",
+            "Score",
+            "Staff",
+            "TempoChange",
+            "TimeSignature",
+            "Track",
+            "TripletFeel",
+            "Voice"
+          ]
+        },
+        {
+          "source": "crate::beats",
+          "specifiers": [
+            "self",
+            "Slot",
+            "Strings"
+          ]
+        },
+        {
+          "source": "crate",
+          "specifiers": [
+            "chord"
+          ]
+        },
+        {
+          "source": "crate::log",
+          "specifiers": [
+            "Log",
+            "place"
+          ]
+        },
+        {
+          "source": "crate::ptb",
+          "specifiers": [
+            "self",
+            "Barline",
+            "Position",
+            "System"
+          ]
+        },
+        {
+          "source": "crate",
+          "specifiers": [
+            "time"
+          ]
+        }
+      ],
+      "exports": [
+        "Part",
+        "part"
+      ],
+      "totalLines": 1193,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib.rs": {
+      "filePath": "src/lib.rs",
+      "contentHash": "7cdd5f32ff15313b53270113a961a4ee9314837757e3ac0b20f58d204b26a85e",
+      "functions": [
+        {
+          "name": "read",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Result<Read, Error>",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "read_score",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Result<(Score, Vec<LogEntry>), String>",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "write",
+          "owner": "",
+          "params": [
+            "score"
+          ],
+          "returnType": "Result<Written, Error>",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "write_score",
+          "owner": "",
+          "params": [
+            "score"
+          ],
+          "returnType": "(Vec<u8>, Vec<LogEntry>)",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "info",
+          "owner": "",
+          "params": [
+            "h"
+          ],
+          "returnType": "ScoreInfo",
+          "exported": false,
+          "lineCount": 27
+        },
+        {
+          "name": "invalid",
+          "owner": "",
+          "params": [
+            "message"
+          ],
+          "returnType": "Error",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "start",
+          "owner": null,
+          "params": [
+            "_host"
+          ],
+          "returnType": "Result<PowerTab, Error>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "reader",
+          "owner": null,
+          "params": [
+            "format"
+          ],
+          "returnType": "Option<&dyn FormatReader>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "writer",
+          "owner": null,
+          "params": [
+            "format"
+          ],
+          "returnType": "Option<&dyn FormatWriter>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "write",
+          "owner": null,
+          "params": [
+            "score"
+          ],
+          "returnType": "Result<Written, Error>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "read",
+          "owner": null,
+          "params": [
+            "data"
+          ],
+          "returnType": "Result<Read, Error>",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "PowerTab",
+          "methods": [
+            "start",
+            "reader",
+            "writer",
+            "write",
+            "read"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "imports": [
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Score",
+            "ScoreInfo",
+            "wire"
+          ]
+        },
+        {
+          "source": "oxiguitar_plugin",
+          "specifiers": [
+            "Error",
+            "ErrorKind",
+            "FormatReader",
+            "FormatWriter",
+            "Host",
+            "LogEntry",
+            "Plugin",
+            "Read",
+            "Written",
+            "score"
+          ]
+        }
+      ],
+      "exports": [
+        "read",
+        "read_score",
+        "write",
+        "write_score",
+        "PowerTab"
+      ],
+      "totalLines": 156,
+      "hasStructuralAnalysis": true
+    },
+    "src/log.rs": {
+      "filePath": "src/log.rs",
+      "contentHash": "5c22a56aa8690c1d34e6cb03f5f897f678dc958616eeac74ab8178a71652c81d",
+      "functions": [
+        {
+          "name": "lost",
+          "owner": "Log",
+          "params": [
+            "message",
+            "place"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "note",
+          "owner": "Log",
+          "params": [
+            "message",
+            "place"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "add",
+          "owner": "Log",
+          "params": [
+            "level",
+            "message",
+            "place"
+          ],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "into_entries",
+          "owner": "Log",
+          "params": [],
+          "returnType": "Vec<LogEntry>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "place",
+          "owner": "",
+          "params": [
+            "bar",
+            "score"
+          ],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "Log",
+          "methods": [
+            "lost",
+            "note",
+            "add",
+            "into_entries"
+          ],
+          "properties": [
+            "entries"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "imports": [
+        {
+          "source": "oxiguitar_plugin",
+          "specifiers": [
+            "Level",
+            "LogEntry"
+          ]
+        }
+      ],
+      "exports": [
+        "Log",
+        "lost",
+        "note",
+        "into_entries",
+        "place"
+      ],
+      "totalLines": 72,
+      "hasStructuralAnalysis": true
+    },
+    "src/merge.rs": {
+      "filePath": "src/merge.rs",
+      "contentHash": "3a1880d2dbfe8fac3a7ea4ef1ba3a11ddc058b6fe736ce6fe9b197985d062be0",
+      "functions": [
+        {
+          "name": "join",
+          "owner": "",
+          "params": [
+            "guitar",
+            "bass",
+            "log"
+          ],
+          "returnType": "Score",
+          "exported": true,
+          "lineCount": 47
+        },
+        {
+          "name": "out_of_time",
+          "owner": "",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "same_repeats",
+          "owner": "",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "unfold",
+          "owner": "",
+          "params": [
+            "score"
+          ],
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "pad",
+          "owner": "",
+          "params": [
+            "score",
+            "to"
+          ],
+          "exported": false,
+          "lineCount": 28
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Bar",
+            "MasterBar",
+            "Score",
+            "Voice"
+          ]
+        },
+        {
+          "source": "oxiguitar_play::order",
+          "specifiers": [
+            "playing_order"
+          ]
+        },
+        {
+          "source": "crate::convert",
+          "specifiers": [
+            "Part"
+          ]
+        },
+        {
+          "source": "crate::log",
+          "specifiers": [
+            "Log"
+          ]
+        },
+        {
+          "source": "crate",
+          "specifiers": [
+            "time"
+          ]
+        }
+      ],
+      "exports": [
+        "join"
+      ],
+      "totalLines": 198,
+      "hasStructuralAnalysis": true
+    },
+    "src/out.rs": {
+      "filePath": "src/out.rs",
+      "contentHash": "e07ee406da920b0c9a179fce0492ec9d4fd86425eba35b49cad19217d3f5c0bd",
+      "functions": [
+        {
+          "name": "new",
+          "owner": "Out",
+          "params": [],
+          "returnType": "Out",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "into_bytes",
+          "owner": "Out",
+          "params": [],
+          "returnType": "Vec<u8>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "bytes",
+          "owner": "Out",
+          "params": [
+            "data"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "u8",
+          "owner": "Out",
+          "params": [
+            "v"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "i8",
+          "owner": "Out",
+          "params": [
+            "v"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "u16",
+          "owner": "Out",
+          "params": [
+            "v"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "u32",
+          "owner": "Out",
+          "params": [
+            "v"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "i32",
+          "owner": "Out",
+          "params": [
+            "v"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "string",
+          "owner": "Out",
+          "params": [
+            "text"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "count",
+          "owner": "Out",
+          "params": [
+            "n"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "class_tag",
+          "owner": "Out",
+          "params": [
+            "name"
+          ],
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "list",
+          "owner": "Out",
+          "params": [
+            "name",
+            "items",
+            "write"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "small_list",
+          "owner": "Out",
+          "params": [
+            "items",
+            "write"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "windows_1252",
+          "owner": "",
+          "params": [
+            "text"
+          ],
+          "returnType": "Vec<u8>",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "encodes",
+          "owner": "",
+          "params": [
+            "text"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "Out",
+          "methods": [
+            "new",
+            "into_bytes",
+            "bytes",
+            "u8",
+            "i8",
+            "u16",
+            "u32",
+            "i32",
+            "string",
+            "count",
+            "class_tag",
+            "list",
+            "small_list"
+          ],
+          "properties": [
+            "bytes",
+            "classes",
+            "count"
+          ],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "imports": [
+        {
+          "source": "std::collections",
+          "specifiers": [
+            "HashMap"
+          ]
+        }
+      ],
+      "exports": [
+        "Out",
+        "new",
+        "into_bytes",
+        "bytes",
+        "u8",
+        "i8",
+        "u16",
+        "u32",
+        "i32",
+        "string",
+        "list",
+        "small_list",
+        "encodes"
+      ],
+      "totalLines": 217,
+      "hasStructuralAnalysis": true
+    },
+    "src/ptb.rs": {
+      "filePath": "src/ptb.rs",
+      "contentHash": "0833d9a73f077948e3f5017713d03e8bd83842124cd168fd0e5244f129d0e2ac",
+      "functions": [
+        {
+          "name": "notation_offset",
+          "owner": "Tuning",
+          "params": [],
+          "returnType": "i8",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "tonic",
+          "owner": "ChordName",
+          "params": [],
+          "returnType": "(u8, u8)",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "bass",
+          "owner": "ChordName",
+          "params": [],
+          "returnType": "(u8, u8)",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "no_chord",
+          "owner": "ChordName",
+          "params": [],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "brackets",
+          "owner": "ChordName",
+          "params": [],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "staff_guitars",
+          "owner": "GuitarIn",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "slash_guitars",
+          "owner": "GuitarIn",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "kind",
+          "owner": "TempoMarker",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "beat_type",
+          "owner": "TempoMarker",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "triplet_feel",
+          "owner": "TempoMarker",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "beats_per_minute",
+          "owner": "TempoMarker",
+          "params": [],
+          "returnType": "u16",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "staff_volume",
+          "owner": "Dynamic",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "slash_volume",
+          "owner": "Dynamic",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "ending_numbers",
+          "owner": "SystemSymbol",
+          "params": [],
+          "returnType": "u16",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "default",
+          "owner": null,
+          "params": [],
+          "returnType": "Self",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "kind",
+          "owner": "Barline",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "repeat_count",
+          "owner": "Barline",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "rehearsal_letter",
+          "owner": "Barline",
+          "params": [],
+          "returnType": "Option<char>",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "key_fifths",
+          "owner": "Barline",
+          "params": [],
+          "returnType": "i8",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "key_minor",
+          "owner": "Barline",
+          "params": [],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "key_shown",
+          "owner": "Barline",
+          "params": [],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "default",
+          "owner": null,
+          "params": [],
+          "returnType": "Self",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "common",
+          "owner": "TimeSignature",
+          "params": [],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "cut",
+          "owner": "TimeSignature",
+          "params": [],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "shown",
+          "owner": "TimeSignature",
+          "params": [],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "beats",
+          "owner": "TimeSignature",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "beat_value",
+          "owner": "TimeSignature",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "duration",
+          "owner": "RhythmSlash",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "flag",
+          "owner": "RhythmSlash",
+          "params": [
+            "flag"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "single_note",
+          "owner": "RhythmSlash",
+          "params": [],
+          "returnType": "Option<(u8, u8)>",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "triplet",
+          "owner": "RhythmSlash",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "bass_clef",
+          "owner": "Staff",
+          "params": [],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "string_count",
+          "owner": "Staff",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "symbol",
+          "owner": "",
+          "params": [
+            "symbols",
+            "kind"
+          ],
+          "returnType": "Option<u32>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "flag",
+          "owner": "Position",
+          "params": [
+            "flag"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "duration",
+          "owner": "Position",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "group",
+          "owner": "Position",
+          "params": [],
+          "returnType": "(u8, u8)",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "multibar_rest",
+          "owner": "Position",
+          "params": [],
+          "returnType": "Option<u8>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "string",
+          "owner": "Note",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "fret",
+          "owner": "Note",
+          "params": [],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "flag",
+          "owner": "Note",
+          "params": [
+            "flag"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "read",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Result<Document>",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "read_header",
+          "owner": "",
+          "params": [
+            "s",
+            "version"
+          ],
+          "returnType": "Result<Header>",
+          "exported": false,
+          "lineCount": 81
+        },
+        {
+          "name": "read_score",
+          "owner": "",
+          "params": [
+            "s",
+            "version"
+          ],
+          "returnType": "Result<Score>",
+          "exported": false,
+          "lineCount": 47
+        },
+        {
+          "name": "read_guitar",
+          "owner": "",
+          "params": [
+            "s"
+          ],
+          "returnType": "Result<Guitar>",
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "read_rect",
+          "owner": "",
+          "params": [
+            "s"
+          ],
+          "returnType": "Result<Rect>",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "read_font",
+          "owner": "",
+          "params": [
+            "s"
+          ],
+          "returnType": "Result<()>",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "read_system_symbol",
+          "owner": "",
+          "params": [
+            "s"
+          ],
+          "returnType": "Result<SystemSymbol>",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "read_tempo_marker",
+          "owner": "",
+          "params": [
+            "s",
+            "version"
+          ],
+          "returnType": "Result<TempoMarker>",
+          "exported": false,
+          "lineCount": 27
+        },
+        {
+          "name": "read_chord_name",
+          "owner": "",
+          "params": [
+            "s",
+            "version"
+          ],
+          "returnType": "Result<ChordName>",
+          "exported": false,
+          "lineCount": 37
+        },
+        {
+          "name": "read_barline",
+          "owner": "",
+          "params": [
+            "s",
+            "version"
+          ],
+          "returnType": "Result<Barline>",
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "old_key",
+          "owner": "",
+          "params": [
+            "key"
+          ],
+          "returnType": "u8",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "read_system",
+          "owner": "",
+          "params": [
+            "s",
+            "version"
+          ],
+          "returnType": "Result<System>",
+          "exported": false,
+          "lineCount": 57
+        },
+        {
+          "name": "read_staff",
+          "owner": "",
+          "params": [
+            "s"
+          ],
+          "returnType": "Result<Staff>",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "read_position",
+          "owner": "",
+          "params": [
+            "s"
+          ],
+          "returnType": "Result<Position>",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "write",
+          "owner": "",
+          "params": [
+            "doc"
+          ],
+          "returnType": "Vec<u8>",
+          "exported": true,
+          "lineCount": 47
+        },
+        {
+          "name": "write_font",
+          "owner": "",
+          "params": [
+            "o",
+            "face"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "write_rect",
+          "owner": "",
+          "params": [
+            "o",
+            "r"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "write_chord_name",
+          "owner": "",
+          "params": [
+            "o",
+            "c"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "write_symbol",
+          "owner": "",
+          "params": [
+            "o",
+            "s"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "write_score",
+          "owner": "",
+          "params": [
+            "o",
+            "score"
+          ],
+          "exported": false,
+          "lineCount": 46
+        },
+        {
+          "name": "write_barline",
+          "owner": "",
+          "params": [
+            "o",
+            "b"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "write_system",
+          "owner": "",
+          "params": [
+            "o",
+            "system"
+          ],
+          "exported": false,
+          "lineCount": 40
+        }
+      ],
+      "classes": [
+        {
+          "name": "Document",
+          "methods": [],
+          "properties": [
+            "header",
+            "scores"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "Header",
+          "methods": [],
+          "properties": [
+            "lesson",
+            "title",
+            "artist",
+            "release",
+            "composer",
+            "lyricist",
+            "arranger",
+            "guitar_transcriber",
+            "bass_transcriber",
+            "copyright",
+            "lyrics",
+            "guitar_notes",
+            "bass_notes",
+            "subtitle"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "Score",
+          "methods": [],
+          "properties": [
+            "guitars",
+            "chord_diagrams",
+            "floating_texts",
+            "guitar_ins",
+            "tempo_markers",
+            "dynamics",
+            "alternate_endings",
+            "systems"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "Guitar",
+          "methods": [],
+          "properties": [
+            "number",
+            "description",
+            "preset",
+            "initial_volume",
+            "pan",
+            "capo",
+            "tuning"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "Tuning",
+          "methods": [
+            "notation_offset"
+          ],
+          "properties": [
+            "data",
+            "notes"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "ChordName",
+          "methods": [
+            "tonic",
+            "bass",
+            "no_chord",
+            "brackets"
+          ],
+          "properties": [
+            "key",
+            "formula",
+            "modifications",
+            "extra"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "ChordDiagram",
+          "methods": [],
+          "properties": [
+            "name",
+            "top_fret",
+            "frets"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "FloatingText",
+          "methods": [],
+          "properties": [
+            "text",
+            "rect"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "Rect",
+          "methods": [],
+          "properties": [
+            "left",
+            "top",
+            "right",
+            "bottom"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "GuitarIn",
+          "methods": [
+            "staff_guitars",
+            "slash_guitars"
+          ],
+          "properties": [
+            "system",
+            "staff",
+            "position",
+            "data"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "TempoMarker",
+          "methods": [
+            "kind",
+            "beat_type",
+            "triplet_feel",
+            "beats_per_minute"
+          ],
+          "properties": [
+            "symbol",
+            "description"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "Dynamic",
+          "methods": [
+            "staff_volume",
+            "slash_volume"
+          ],
+          "properties": [
+            "system",
+            "staff",
+            "position",
+            "data"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "SystemSymbol",
+          "methods": [
+            "ending_numbers"
+          ],
+          "properties": [
+            "system",
+            "position",
+            "data"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "System",
+          "methods": [],
+          "properties": [
+            "rect",
+            "position_spacing",
+            "start_bar",
+            "end_bar",
+            "directions",
+            "chord_texts",
+            "rhythm_slashes",
+            "staves",
+            "barlines"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "Barline",
+          "methods": [
+            "default",
+            "kind",
+            "repeat_count",
+            "rehearsal_letter",
+            "key_fifths",
+            "key_minor",
+            "key_shown"
+          ],
+          "properties": [
+            "position",
+            "data",
+            "key",
+            "time",
+            "rehearsal_letter",
+            "rehearsal_text"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "TimeSignature",
+          "methods": [
+            "default",
+            "common",
+            "cut",
+            "shown",
+            "beats",
+            "beat_value"
+          ],
+          "properties": [
+            "data",
+            "pulses"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "Direction",
+          "methods": [],
+          "properties": [
+            "position",
+            "symbols"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "ChordText",
+          "methods": [],
+          "properties": [
+            "position",
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "RhythmSlash",
+          "methods": [
+            "duration",
+            "flag",
+            "single_note",
+            "triplet"
+          ],
+          "properties": [
+            "position",
+            "beaming",
+            "data"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "Staff",
+          "methods": [
+            "bass_clef",
+            "string_count"
+          ],
+          "properties": [
+            "data",
+            "voices"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "Position",
+          "methods": [
+            "flag",
+            "duration",
+            "group",
+            "multibar_rest"
+          ],
+          "properties": [
+            "position",
+            "beaming",
+            "data",
+            "complex",
+            "notes"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "Note",
+          "methods": [
+            "string",
+            "fret",
+            "flag"
+          ],
+          "properties": [
+            "string_data",
+            "simple",
+            "complex"
+          ],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "crate::out",
+          "specifiers": [
+            "Out"
+          ]
+        },
+        {
+          "source": "crate::stream",
+          "specifiers": [
+            "Result",
+            "Stream"
+          ]
+        }
+      ],
+      "exports": [
+        "Document",
+        "Header",
+        "Score",
+        "Guitar",
+        "Tuning",
+        "notation_offset",
+        "ChordName",
+        "tonic",
+        "bass",
+        "no_chord",
+        "brackets",
+        "ChordDiagram",
+        "FloatingText",
+        "Rect",
+        "GuitarIn",
+        "staff_guitars",
+        "slash_guitars",
+        "TempoMarker",
+        "kind",
+        "beat_type",
+        "triplet_feel",
+        "beats_per_minute",
+        "Dynamic",
+        "staff_volume",
+        "slash_volume",
+        "SystemSymbol",
+        "ending_numbers",
+        "System",
+        "Barline",
+        "kind",
+        "repeat_count",
+        "rehearsal_letter",
+        "key_fifths",
+        "key_minor",
+        "key_shown",
+        "TimeSignature",
+        "shown",
+        "beats",
+        "beat_value",
+        "Direction",
+        "ChordText",
+        "RhythmSlash",
+        "duration",
+        "flag",
+        "single_note",
+        "triplet",
+        "Staff",
+        "bass_clef",
+        "string_count",
+        "Position",
+        "symbol",
+        "flag",
+        "duration",
+        "group",
+        "multibar_rest",
+        "Note",
+        "string",
+        "fret",
+        "flag",
+        "read",
+        "write"
+      ],
+      "totalLines": 1243,
+      "hasStructuralAnalysis": true
+    },
+    "src/stream.rs": {
+      "filePath": "src/stream.rs",
+      "contentHash": "3d11f0776a2b39d85f1240de6f667575d5152c98ac431f902669a19eae247c7e",
+      "functions": [
+        {
+          "name": "new",
+          "owner": "Stream<'a>",
+          "params": [
+            "data"
+          ],
+          "returnType": "Stream<'a>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "bytes",
+          "owner": "Stream<'a>",
+          "params": [
+            "n"
+          ],
+          "returnType": "Result<&'a [u8]>",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "array",
+          "owner": "Stream<'a>",
+          "params": [],
+          "returnType": "Result<[u8; N]>",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "u8",
+          "owner": "Stream<'a>",
+          "params": [],
+          "returnType": "Result<u8>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "i8",
+          "owner": "Stream<'a>",
+          "params": [],
+          "returnType": "Result<i8>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "u16",
+          "owner": "Stream<'a>",
+          "params": [],
+          "returnType": "Result<u16>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "u32",
+          "owner": "Stream<'a>",
+          "params": [],
+          "returnType": "Result<u32>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "i32",
+          "owner": "Stream<'a>",
+          "params": [],
+          "returnType": "Result<i32>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "string",
+          "owner": "Stream<'a>",
+          "params": [],
+          "returnType": "Result<String>",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "count",
+          "owner": "Stream<'a>",
+          "params": [],
+          "returnType": "Result<u32>",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "class_tag",
+          "owner": "Stream<'a>",
+          "params": [],
+          "returnType": "Result<()>",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "list",
+          "owner": "Stream<'a>",
+          "params": [
+            "read"
+          ],
+          "returnType": "Result<Vec<T>>",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "small_list",
+          "owner": "Stream<'a>",
+          "params": [
+            "read"
+          ],
+          "returnType": "Result<Vec<T>>",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "Stream",
+          "methods": [],
+          "properties": [
+            "data",
+            "at"
+          ],
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "Stream",
+        "new",
+        "bytes",
+        "u8",
+        "i8",
+        "u16",
+        "u32",
+        "i32",
+        "string",
+        "count",
+        "list",
+        "small_list"
+      ],
+      "totalLines": 191,
+      "hasStructuralAnalysis": true
+    },
+    "src/time.rs": {
+      "filePath": "src/time.rs",
+      "contentHash": "0c0e5d82b369be7704b717b26fb56b78aac45b30f9a9b8a9f2258a5630800829",
+      "functions": [
+        {
+          "name": "value",
+          "owner": "",
+          "params": [
+            "duration"
+          ],
+          "returnType": "Option<NoteValue>",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "rests",
+          "owner": "",
+          "params": [
+            "time"
+          ],
+          "returnType": "Vec<Beat>",
+          "exported": true,
+          "lineCount": 36
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Beat",
+            "BeatKind",
+            "Duration",
+            "NoteValue",
+            "Ratio",
+            "TimeSignature"
+          ]
+        }
+      ],
+      "exports": [
+        "value",
+        "rests"
+      ],
+      "totalLines": 99,
+      "hasStructuralAnalysis": true
+    },
+    "src/write.rs": {
+      "filePath": "src/write.rs",
+      "contentHash": "ee235f62586defe81d6ab181f0b437d9c53f64b063e8262e8d9809d945192d5f",
+      "functions": [
+        {
+          "name": "place",
+          "owner": "",
+          "params": [
+            "bar",
+            "track"
+          ],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "write",
+          "owner": "",
+          "params": [
+            "score"
+          ],
+          "returnType": "(Vec<u8>, Log)",
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "seats",
+          "owner": "",
+          "params": [
+            "score",
+            "log"
+          ],
+          "returnType": "Vec<Seat>",
+          "exported": false,
+          "lineCount": 34
+        },
+        {
+          "name": "header",
+          "owner": "",
+          "params": [
+            "score",
+            "log"
+          ],
+          "returnType": "ptb::Header",
+          "exported": false,
+          "lineCount": 79
+        },
+        {
+          "name": "voices",
+          "owner": "",
+          "params": [
+            "bar",
+            "time"
+          ],
+          "returnType": "Vec<(usize, Cow<'_, Voice>)>",
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "voice_keys",
+          "owner": "",
+          "params": [
+            "voice"
+          ],
+          "returnType": "Vec<Key>",
+          "exported": false,
+          "lineCount": 28
+        },
+        {
+          "name": "bar_keys",
+          "owner": "",
+          "params": [
+            "score",
+            "seats"
+          ],
+          "returnType": "Vec<Vec<Key>>",
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "systems",
+          "owner": "",
+          "params": [
+            "score",
+            "keys"
+          ],
+          "returnType": "Vec<Layout>",
+          "exported": false,
+          "lineCount": 41
+        },
+        {
+          "name": "position_of",
+          "owner": "",
+          "params": [
+            "systems",
+            "keys",
+            "score",
+            "bar",
+            "key"
+          ],
+          "returnType": "Option<(usize, u8)>",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "position_at",
+          "owner": "",
+          "params": [
+            "systems",
+            "keys",
+            "score",
+            "bar",
+            "at"
+          ],
+          "returnType": "Option<(usize, u8)>",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "staff_height",
+          "owner": "",
+          "params": [
+            "strings"
+          ],
+          "returnType": "i32",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "write_score",
+          "owner": "",
+          "params": [
+            "score",
+            "seats",
+            "keys",
+            "systems",
+            "tempo",
+            "log"
+          ],
+          "returnType": "ptb::Score",
+          "exported": false,
+          "lineCount": 91
+        },
+        {
+          "name": "guitar",
+          "owner": "",
+          "params": [
+            "score",
+            "seat",
+            "number",
+            "log"
+          ],
+          "returnType": "ptb::Guitar",
+          "exported": false,
+          "lineCount": 38
+        },
+        {
+          "name": "open_strings",
+          "owner": "",
+          "params": [
+            "score",
+            "track"
+          ],
+          "returnType": "Vec<u8>",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "closing",
+          "owner": "",
+          "params": [
+            "bar"
+          ],
+          "returnType": "u8",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "barline",
+          "owner": "",
+          "params": [
+            "bars",
+            "b",
+            "starts_system",
+            "log"
+          ],
+          "returnType": "Barline",
+          "exported": false,
+          "lineCount": 85
+        },
+        {
+          "name": "direction_number",
+          "owner": "",
+          "params": [
+            "d"
+          ],
+          "returnType": "u8",
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "staff",
+          "owner": "",
+          "params": [
+            "score",
+            "seat",
+            "layout",
+            "keys",
+            "log"
+          ],
+          "returnType": "Staff",
+          "exported": false,
+          "lineCount": 79
+        },
+        {
+          "name": "position_in",
+          "owner": "",
+          "params": [
+            "layout",
+            "keys",
+            "score",
+            "bar",
+            "key"
+          ],
+          "returnType": "Option<u8>",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "next_frets",
+          "owner": "",
+          "params": [
+            "voice",
+            "i",
+            "bars",
+            "b",
+            "vi"
+          ],
+          "returnType": "BTreeMap<u8, u8>",
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "tuplet_groups",
+          "owner": "",
+          "params": [
+            "voice"
+          ],
+          "returnType": "Vec<Group>",
+          "exported": false,
+          "lineCount": 49
+        },
+        {
+          "name": "duration_code",
+          "owner": "",
+          "params": [
+            "value"
+          ],
+          "returnType": "Option<u8>",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "volume",
+          "owner": "",
+          "params": [
+            "d"
+          ],
+          "returnType": "u8",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "quarter_steps",
+          "owner": "",
+          "params": [
+            "cents",
+            "max"
+          ],
+          "returnType": "u32",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "bend",
+          "owner": "",
+          "params": [
+            "b",
+            "log",
+            "at"
+          ],
+          "returnType": "u32",
+          "exported": false,
+          "lineCount": 37
+        },
+        {
+          "name": "tremolo_bar",
+          "owner": "",
+          "params": [
+            "w",
+            "log",
+            "at"
+          ],
+          "returnType": "u32",
+          "exported": false,
+          "lineCount": 26
+        },
+        {
+          "name": "position",
+          "owner": "",
+          "params": [
+            "beat",
+            "index",
+            "group",
+            "fermata",
+            "next",
+            "open",
+            "capo",
+            "log",
+            "at"
+          ],
+          "returnType": "Position",
+          "exported": false,
+          "lineCount": 178
+        },
+        {
+          "name": "fretted",
+          "owner": "",
+          "params": [
+            "pitch",
+            "open",
+            "capo",
+            "used"
+          ],
+          "returnType": "Option<(u8, u8)>",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "named_losses",
+          "owner": "",
+          "params": [
+            "beat",
+            "log",
+            "at"
+          ],
+          "exported": false,
+          "lineCount": 51
+        },
+        {
+          "name": "note",
+          "owner": "",
+          "params": [
+            "note",
+            "ottava",
+            "next",
+            "open",
+            "capo",
+            "log",
+            "at"
+          ],
+          "returnType": "Option<ptb::Note>",
+          "exported": false,
+          "lineCount": 121
+        },
+        {
+          "name": "artificial_harmonic",
+          "owner": "",
+          "params": [
+            "base",
+            "semitones",
+            "log",
+            "at"
+          ],
+          "returnType": "u32",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "tempo_markers",
+          "owner": "",
+          "params": [
+            "score",
+            "which",
+            "keys",
+            "systems",
+            "log"
+          ],
+          "returnType": "Vec<ptb::TempoMarker>",
+          "exported": false,
+          "lineCount": 65
+        },
+        {
+          "name": "marks",
+          "owner": "",
+          "params": [
+            "score",
+            "seats",
+            "keys",
+            "systems",
+            "out",
+            "log"
+          ],
+          "exported": false,
+          "lineCount": 65
+        },
+        {
+          "name": "text_rect",
+          "owner": "",
+          "params": [
+            "index",
+            "si",
+            "out"
+          ],
+          "returnType": "Rect",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "chord_text",
+          "owner": "",
+          "params": [
+            "c",
+            "si",
+            "index",
+            "out",
+            "log",
+            "at"
+          ],
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "diagram",
+          "owner": "",
+          "params": [
+            "c",
+            "name",
+            "out"
+          ],
+          "exported": false,
+          "lineCount": 14
+        }
+      ],
+      "classes": [
+        {
+          "name": "Seat",
+          "methods": [],
+          "properties": [
+            "track",
+            "score",
+            "staff"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "Layout",
+          "methods": [],
+          "properties": [
+            "bars",
+            "starts",
+            "used"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "Group",
+          "methods": [],
+          "properties": [
+            "tuplet",
+            "start",
+            "end"
+          ],
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "std::borrow",
+          "specifiers": [
+            "Cow"
+          ]
+        },
+        {
+          "source": "std::collections",
+          "specifiers": [
+            "BTreeMap"
+          ]
+        },
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Accent",
+            "Bar",
+            "Beat",
+            "BeatKind",
+            "BeatTechnique",
+            "Bend",
+            "Clef",
+            "Direction",
+            "Dynamic",
+            "Fade",
+            "GraceKind",
+            "Harmonic",
+            "KeyMode",
+            "MasterBar",
+            "Note",
+            "NotePlace",
+            "NoteValue",
+            "Ottava",
+            "Ratio",
+            "Score",
+            "Slide",
+            "StrokeDirection",
+            "TimeSignature",
+            "TripletFeel",
+            "Tuplet",
+            "Vibrato",
+            "Voice"
+          ]
+        },
+        {
+          "source": "crate",
+          "specifiers": [
+            "chord"
+          ]
+        },
+        {
+          "source": "crate::log",
+          "specifiers": [
+            "Log"
+          ]
+        },
+        {
+          "source": "crate",
+          "specifiers": [
+            "out"
+          ]
+        },
+        {
+          "source": "crate::ptb",
+          "specifiers": [
+            "self",
+            "Barline",
+            "Document",
+            "Position",
+            "Rect",
+            "Staff",
+            "System"
+          ]
+        },
+        {
+          "source": "crate",
+          "specifiers": [
+            "time"
+          ]
+        }
+      ],
+      "exports": [
+        "write",
+        "volume"
+      ],
+      "totalLines": 1653,
+      "hasStructuralAnalysis": true
+    },
+    "tests/contract.rs": {
+      "filePath": "tests/contract.rs",
+      "contentHash": "114ddd90c52c895408c08e20b50b149b8c5655c0fb70f48ab262c90dfa5ca9ef",
+      "functions": [
+        {
+          "name": "the_plugin_file_keeps_the_contract",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "its_signature_recognises_power_tab_files_only",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 21
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 44,
+      "hasStructuralAnalysis": true
+    },
+    "tests/corpus.rs": {
+      "filePath": "tests/corpus.rs",
+      "contentHash": "9502377c8c6652a7049379afccd038ab32ed07ff06aa365a12e4f18ce3fea552",
+      "functions": [
+        {
+          "name": "is_power_tab",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "reads",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Result<Outcome, String>",
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "every_corpus_power_tab_file_reads",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "power_tab_files_are_recognised_by_their_contents",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "corpus",
+          "specifiers": [
+            "Outcome"
+          ]
+        },
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "wire"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 70,
+      "hasStructuralAnalysis": true
+    },
+    "tests/damaged_files.rs": {
+      "filePath": "tests/damaged_files.rs",
+      "contentHash": "4c76bab75b94f6edf13009be6c8f447b910495873a4c41ac49e1ea9456b5ed42",
+      "functions": [
+        {
+          "name": "fixtures",
+          "owner": "",
+          "params": [],
+          "returnType": "Vec<(String, Vec<u8>)>",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "survives",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Result<(), String>",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "files_cut_short_are_errors",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "files_with_bytes_changed_never_panic",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 28
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std::panic",
+          "specifiers": [
+            "AssertUnwindSafe",
+            "catch_unwind"
+          ]
+        },
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 83,
+      "hasStructuralAnalysis": true
+    },
+    "tests/powertab_editor_files.rs": {
+      "filePath": "tests/powertab_editor_files.rs",
+      "contentHash": "0ca4cb475990c91804abc0b537f0b8f8285b518c9aa001a1c744556bd06deb72",
+      "functions": [
+        {
+          "name": "read",
+          "owner": "",
+          "params": [
+            "name"
+          ],
+          "returnType": "Score",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "fretted",
+          "owner": "",
+          "params": [
+            "note"
+          ],
+          "returnType": "(u8, u8)",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "every_file_reads",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "the_song_header",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "guitars_are_tracks",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "barlines_signatures_and_rehearsal_signs",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "tempo_markers",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "alternate_endings",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "directions",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "staves_clefs_and_dynamics",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "positions",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "notes",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "guitar_ins_put_guitars_on_staves",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "chord_names",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "chord_diagrams",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "bends",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "floating_text",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "multibar_rests_of_both_scores",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "volume_swells",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "tremolo_bars",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "beat_marks",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Accent",
+            "BeatKind",
+            "BeatTechnique",
+            "Clef",
+            "Direction",
+            "Dynamic",
+            "Fade",
+            "Harmonic",
+            "KeyMode",
+            "Note",
+            "NotePlace",
+            "NoteValue",
+            "Ottava",
+            "Score",
+            "StrokeDirection",
+            "TripletFeel",
+            "Vibrato"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 323,
+      "hasStructuralAnalysis": true
+    },
+    "tests/read_write.rs": {
+      "filePath": "tests/read_write.rs",
+      "contentHash": "4239b1d82bfe5b73dc2f1a025ad4e67938d05f97209c05ceaf09f5e558776055",
+      "functions": [
+        {
+          "name": "read",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Score",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "trips",
+          "owner": "",
+          "params": [
+            "score"
+          ],
+          "returnType": "(Score, Score)",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "power_tab_editors_files_round_trip",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 28
+        },
+        {
+          "name": "ratio",
+          "owner": "",
+          "params": [
+            "n",
+            "d"
+          ],
+          "returnType": "Ratio",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "beat",
+          "owner": "",
+          "params": [
+            "value",
+            "notes"
+          ],
+          "returnType": "Beat",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "everything",
+          "owner": "",
+          "params": [],
+          "returnType": "Score",
+          "exported": false,
+          "lineCount": 259
+        },
+        {
+          "name": "a_score_with_everything_power_tab_holds_round_trips",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "what_power_tab_lacks_is_named",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 27
+        },
+        {
+          "name": "a_bar_closing_a_repeat_and_one_opening_the_next_are_two_lines",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "notes_with_only_a_pitch_are_put_on_strings",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Accent",
+            "Bar",
+            "Beat",
+            "BeatKind",
+            "Bend",
+            "BendPoint",
+            "ChordDiagram",
+            "Clef",
+            "Color",
+            "Direction",
+            "Duration",
+            "Dynamic",
+            "Fade",
+            "GraceKind",
+            "Harmonic",
+            "Instrument",
+            "KeyMode",
+            "KeySignature",
+            "Marker",
+            "MasterBar",
+            "Mix",
+            "Note",
+            "NoteValue",
+            "Ottava",
+            "Pitch",
+            "Ratio",
+            "Score",
+            "ScoreInfo",
+            "Slide",
+            "Staff",
+            "StrokeDirection",
+            "TimeSignature",
+            "Track",
+            "Trill",
+            "TripletFeel",
+            "Tuplet",
+            "Vibrato",
+            "Voice"
+          ]
+        },
+        {
+          "source": "oxiguitar_powertab_plugin",
+          "specifiers": [
+            "read_score",
+            "write_score"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 414,
+      "hasStructuralAnalysis": true
+    },
+    "tests/suite.json": {
+      "filePath": "tests/suite.json",
+      "contentHash": "81ba77e652b258364a11927c80ded85a6022dff52314471f628944ccd52a4d35",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": false
+    },
+    "tests/support/corpus.rs": {
+      "filePath": "tests/support/corpus.rs",
+      "contentHash": "87055925e7288c256453139a6e80003504c1d7e05f379e063b862e2df4a1f9ac",
+      "functions": [
+        {
+          "name": "folder",
+          "owner": "",
+          "params": [
+            "fallback"
+          ],
+          "returnType": "Option<PathBuf>",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "files",
+          "owner": "",
+          "params": [
+            "dir"
+          ],
+          "returnType": "Vec<PathBuf>",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "check",
+          "owner": "",
+          "params": [
+            "name",
+            "fallback",
+            "check"
+          ],
+          "exported": true,
+          "lineCount": 62
+        },
+        {
+          "name": "report",
+          "owner": "",
+          "params": [
+            "name",
+            "dir",
+            "checked",
+            "passed",
+            "not_taken",
+            "failures"
+          ],
+          "exported": false,
+          "lineCount": 43
+        },
+        {
+          "name": "json",
+          "owner": "",
+          "params": [
+            "s"
+          ],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 17
+        }
+      ],
+      "classes": [
+        {
+          "name": "Outcome",
+          "methods": [],
+          "properties": [
+            "Passed",
+            "NotTaken"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "std::panic",
+          "specifiers": [
+            "AssertUnwindSafe",
+            "catch_unwind"
+          ]
+        },
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path",
+            "PathBuf"
+          ]
+        }
+      ],
+      "exports": [
+        "folder",
+        "files",
+        "Outcome",
+        "check"
+      ],
+      "totalLines": 212,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

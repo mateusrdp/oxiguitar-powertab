@@ -1,0 +1,3484 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "oxiguitar-powertab",
+    "languages": [
+      "json",
+      "markdown",
+      "ptb",
+      "python",
+      "rust",
+      "shell",
+      "toml",
+      "unknown",
+      "yaml"
+    ],
+    "frameworks": [],
+    "description": "The Power Tab format plugin for OxiGuitar: reads the files of Power Tab Editor 1.0 to 1.7 (.ptb, the format Ultimate Guitar and other sites still host by the thousand) and writes them in 1.7's form, so a song made or changed in OxiGuitar opens in Power Tab Editor, Power Tab Editor 2 and TuxGuitar. No Rust library reads .ptb, so the reader is OxiGuitar's own port of Power Tab Editor 2's (GPL-3.0-or-later, Cameron White and contributors): stream.rs reads the bytes as Power Tab Editor 1.7 saved them (Microsoft's MFC object lists, every read checked, never a panic), ptb.rs holds the file as stored (a header, then two scores — guitar and bass — each a list of guitars, chord diagrams, floating texts, guitar-ins, tempo markers, dynamics, alternate endings and systems), convert.rs turns each score into OxiGuitar's (guitars become tracks, positions become beats with their effects, guitar-ins place them on staves), beats.rs reads the effects as Power Tab Editor 2 and its Guitar Pro 7 exporter read them, merge.rs joins the two scores into one row of bars, and write.rs lays the score back out as Power Tab's, numbered as 1.7 does. The host recognises the files from the \"ptab\" signature in manifest.json without loading the plugin. It ships as powertab.oxp built against the OxiGuitar plugin SDK (interface 3.2).",
+    "analyzedAt": "2026-12-14T15:48:08.052Z",
+    "gitCommitHash": "41ba87b27b20b69f61fe8c31369e539185ff18be"
+  },
+  "nodes": [
+    {
+      "id": "file:src/chord.rs",
+      "name": "chord.rs",
+      "type": "file",
+      "filePath": "src/chord.rs",
+      "summary": "Chord names as text, from Power Tab's chord names: a tonic, a formula (major, minor, seventh …), modifications (sus4, add9, b5 …) and a bass note, as Power Tab Editor 2's `ChordName::buildDescription` writes them, with `#` for a raised step where it writes `+`, so that OxiGuitar's chord tools read the name.",
+      "tags": [
+        "chords",
+        "text",
+        "power-tab-editor-2"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/chord.rs:spell",
+      "name": "spell",
+      "type": "function",
+      "filePath": "src/chord.rs",
+      "summary": "The note a Power Tab key names: its letter (0 for C … 6 for B) and its alteration (-2 to 2). Keys 0 to 11 are C, C#, D, Eb, E, F, F#, G, Ab, A, Bb and B; the variation spells it with the letter above (up, 2) or below (down, 0) instead, as Power Tab Editor 2's `convertKey`: the up variation of D is E double flat, the down one C double sharp.",
+      "tags": [
+        "chords",
+        "keys"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/chord.rs:name",
+      "name": "name",
+      "type": "function",
+      "filePath": "src/chord.rs",
+      "summary": "The chord's name, such as \"F#maj7add9#11/Bb\" or \"(Am)\": a tonic, one of Power Tab's formulas, its modifications and a bass note, spelled as Power Tab Editor 2's `buildDescription` writes them.",
+      "tags": [
+        "chords",
+        "text"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/chord.rs:parse",
+      "name": "parse",
+      "type": "function",
+      "filePath": "src/chord.rs",
+      "summary": "The chord name a text names, when it is one Power Tab can hold: a tonic, one of its fourteen formulas (extended to 9, 11 or 13), its modifications (sus2, sus4, add2 … #5) and a bass note, in brackets or not, or \"N.C.\". The names `name` writes, and the usual spellings besides (\"dim\", \"aug\", \"min\", \"-\", \"M7\", \"m(maj7)\", \"sus\").",
+      "tags": [
+        "chords",
+        "parsing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib.rs",
+      "name": "lib.rs",
+      "type": "file",
+      "filePath": "src/lib.rs",
+      "summary": "The Power Tab format plugin (`powertab.oxp`, id `oxiguitar.powertab`): reads the files of Power Tab Editor 1.0 to 1.7 (`.ptb`) and writes them in 1.7's form, mateusrdp/oxiguitar#384. No Rust library reads them, so the reader is ported from Power Tab Editor 2's (GPL-3.0-or-later): `ptb` reads the file as it is stored, `convert` turns each of its two scores into OxiGuitar's, `merge` joins them; `write` lays the score out as Power Tab's and `ptb` writes it in 1.7's form. The host recognises the files from the signature in `manifest.json` without loading the plugin.",
+      "tags": [
+        "plugin",
+        "entry-point",
+        "format",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/lib.rs:PowerTab",
+      "name": "PowerTab",
+      "type": "class",
+      "filePath": "src/lib.rs",
+      "summary": "The plugin: reads and writes the Power Tab format (`ptb`), recognising files by the signature in `manifest.json`.",
+      "tags": [
+        "plugin",
+        "format-reader",
+        "format-writer"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib.rs:read",
+      "name": "read",
+      "type": "function",
+      "filePath": "src/lib.rs",
+      "summary": "Reads a Power Tab file into OxiGuitar's score and its import log, crossing the plugin interface.",
+      "tags": [
+        "read",
+        "interface"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib.rs:read_score",
+      "name": "read_score",
+      "type": "function",
+      "filePath": "src/lib.rs",
+      "summary": "Reads a Power Tab file into OxiGuitar's own score, with its import log: what `read` sends, before it crosses the plugin interface. The file's two scores are converted and joined, the header's texts become the score's info, and the score's structure is checked.",
+      "tags": [
+        "read",
+        "entry-point"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib.rs:write",
+      "name": "write",
+      "type": "function",
+      "filePath": "src/lib.rs",
+      "summary": "Writes `score` as a Power Tab file, with what the file can't hold.",
+      "tags": [
+        "write",
+        "interface"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib.rs:write_score",
+      "name": "write_score",
+      "type": "function",
+      "filePath": "src/lib.rs",
+      "summary": "Writes OxiGuitar's own score as a Power Tab file, with what it can't hold: what `write()` does once the score has crossed the plugin interface.",
+      "tags": [
+        "write",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/out.rs",
+      "name": "out.rs",
+      "type": "file",
+      "filePath": "src/out.rs",
+      "summary": "Writing a Power Tab file's bytes, as Power Tab Editor 2's `PowerTabOutputStream` does: little-endian numbers, and MFC's object lists, class tags and strings, with MFC's numbering of classes and objects so that Power Tab Editor 1.7 itself (an MFC program) reads them.",
+      "tags": [
+        "write",
+        "mfc",
+        "bytes"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/out.rs:Out",
+      "name": "Out",
+      "type": "class",
+      "filePath": "src/out.rs",
+      "summary": "A file being written: little-endian numbers and MFC's object lists, class tags and strings, with MFC's one count for the whole file's classes and objects, as Power Tab Editor 2's `PowerTabOutputStream` does.",
+      "tags": [
+        "write",
+        "mfc"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/ptb.rs",
+      "name": "ptb.rs",
+      "type": "file",
+      "filePath": "src/ptb.rs",
+      "summary": "A Power Tab file as it is stored: the header, then two scores (guitar and bass), each a list of guitars, chord diagrams, floating texts, guitar-ins, tempo markers, dynamics, alternate endings and systems (lines of music, each with barlines and staves of positions and notes). Ported from Power Tab Editor 2's reader (GPL-3.0-or-later, Cameron White and contributors), itself from Brad Larsen's Power Tab Editor 1.7: the same fields in the same order, the bit fields kept as stored.",
+      "tags": [
+        "format",
+        "reader",
+        "writer",
+        "power-tab-editor-2"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/ptb.rs:Document",
+      "name": "Document",
+      "type": "class",
+      "filePath": "src/ptb.rs",
+      "summary": "A whole file: the header, then two scores (guitar and bass), each a list of guitars, chord diagrams, floating texts, guitar-ins, tempo markers, dynamics, alternate endings and systems.",
+      "tags": [
+        "format",
+        "data"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ptb.rs:read",
+      "name": "read",
+      "type": "function",
+      "filePath": "src/ptb.rs",
+      "summary": "Reads a whole file: the \"ptab\" marker, the version (1.0 to 1.7), the header and both scores. Every read is checked: a file that ends early or claims more than it holds gives an error, never a panic.",
+      "tags": [
+        "read",
+        "mfc"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/ptb.rs:write",
+      "name": "write",
+      "type": "function",
+      "filePath": "src/ptb.rs",
+      "summary": "Writes `doc` as a Power Tab Editor 1.7 file: a song, with Power Tab Editor's default fonts, tablature line spacing and fades. Texts are in Windows-1252 (the caller names what it can't hold).",
+      "tags": [
+        "write",
+        "mfc"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/stream.rs",
+      "name": "stream.rs",
+      "type": "file",
+      "filePath": "src/stream.rs",
+      "summary": "Reading a Power Tab file's bytes: little-endian numbers, and the pieces of Microsoft's MFC archives Power Tab Editor 1.7 saved with (object counts, class tags, strings), as Power Tab Editor 2's `PowerTabInputStream` reads them. Every read is checked: a file that ends early or claims more than it holds gives an error naming the offset, never a panic, and nothing is allocated for a count the remaining bytes can't hold.",
+      "tags": [
+        "read",
+        "mfc",
+        "bytes"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/stream.rs:Stream",
+      "name": "Stream",
+      "type": "class",
+      "filePath": "src/stream.rs",
+      "summary": "The bytes of a file and the place reading has reached: little-endian numbers and MFC's pieces (object counts, class tags, strings), every read checked — a file that ends early or claims more than it holds gives an error naming the offset, never a panic.",
+      "tags": [
+        "read",
+        "mfc"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/time.rs",
+      "name": "time.rs",
+      "type": "file",
+      "filePath": "src/time.rs",
+      "summary": "Note values, and the rests that fill a bar no one plays.",
+      "tags": [
+        "time",
+        "durations"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/time.rs:value",
+      "name": "value",
+      "type": "function",
+      "filePath": "src/time.rs",
+      "summary": "The note value of a Power Tab duration (1 whole, 2 half … 64 sixty-fourth).",
+      "tags": [
+        "time"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/time.rs:rests",
+      "name": "rests",
+      "type": "function",
+      "filePath": "src/time.rs",
+      "summary": "Rests that together last a bar of `time`, longest first, in the values Power Tab has (whole to sixty-fourth): a whole rest in 4/4, a dotted half in 3/4, a half and an eighth in 5/8, a dotted whole, a whole and a quarter in 11/4. Time signatures count in powers of two, so a bar is always made of plain or dotted values.",
+      "tags": [
+        "time",
+        "rests"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/write.rs",
+      "name": "write.rs",
+      "type": "file",
+      "filePath": "src/write.rs",
+      "summary": "OxiGuitar's score as a Power Tab file, the reverse of reading: what `convert` and `merge` read back is what was written, wherever Power Tab can hold it. Tracks become staves (three a system, two scores, six tracks), bars are grouped into lines of music, and every moment a beat starts gets a position shared by all the staves, so notes played together line up.",
+      "tags": [
+        "write",
+        "layout"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/write.rs:write",
+      "name": "write",
+      "type": "function",
+      "filePath": "src/write.rs",
+      "summary": "Writes `score` as a Power Tab file, with what it can't hold: the reverse of reading, what `convert` and `merge` read back is what was written, wherever Power Tab can hold it.",
+      "tags": [
+        "write",
+        "entry-point"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/write.rs:write_score",
+      "name": "write_score",
+      "type": "function",
+      "filePath": "src/write.rs",
+      "summary": "One score of the file: its guitars, systems and everything placed by position — the layout the tracks, bars and notes are written from.",
+      "tags": [
+        "write",
+        "layout"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/write.rs:Layout",
+      "name": "Layout",
+      "type": "class",
+      "filePath": "src/write.rs",
+      "summary": "A system: its bars, and where each starts.",
+      "tags": [
+        "write",
+        "layout"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/beats.rs",
+      "name": "beats.rs",
+      "type": "file",
+      "filePath": "src/beats.rs",
+      "summary": "Positions and rhythm slashes as OxiGuitar's beats, notes and effects, following Power Tab Editor 2's importer and its Guitar Pro 7 exporter (`powertaboldimporter.cpp`, `gp7/from_pt2.cpp`) where Power Tab's marks need a reading: bends and whammy dives as curves, artificial harmonics as a pitch above the note. A beat keeps the position's index in its system: barlines, chord names, tempo markers and the rest are placed by index.",
+      "tags": [
+        "beats",
+        "effects",
+        "power-tab-editor-2"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/beats.rs:Slot",
+      "name": "Slot",
+      "type": "class",
+      "filePath": "src/beats.rs",
+      "summary": "A beat at a position index of its system: barlines, chord names, tempo markers and the rest are placed by index.",
+      "tags": [
+        "beats",
+        "data"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/beats.rs:position",
+      "name": "position",
+      "type": "function",
+      "filePath": "src/beats.rs",
+      "summary": "A position as a beat: its notes, duration and effects, following Power Tab Editor 2's importer and its Guitar Pro 7 exporter where Power Tab's marks need a reading. Its tuplet is set by `tuplets`.",
+      "tags": [
+        "beats",
+        "read"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/beats.rs:fit",
+      "name": "fit",
+      "type": "function",
+      "filePath": "src/beats.rs",
+      "summary": "Fits a converted beat to its staff's strings: notes on strings the tuning doesn't have are dropped (and counted), and artificial harmonics get their pitch above the note. `source` is the position read, whose artificial harmonics are in its notes' symbols.",
+      "tags": [
+        "beats",
+        "strings"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/beats.rs:tuplets",
+      "name": "tuplets",
+      "type": "function",
+      "filePath": "src/beats.rs",
+      "summary": "Sets the tuplets of a voice's beats (in position order) from its positions' irregular groups: a group's first position holds how many notes are played in the time of how many, and the group runs to the position marked as its end.",
+      "tags": [
+        "beats",
+        "tuplets"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/beats.rs:slashes",
+      "name": "slashes",
+      "type": "function",
+      "filePath": "src/beats.rs",
+      "summary": "The rhythm slashes of a system as beats, slashed, in position order. Each plays the chord named above it, from the score's chord diagram of that name (`chord_frets` gives its frets, highest string first, `None` for a muted one), or its own single note. `chords` gives the chord name in force at each slash; until the chord changes, a slash plays what the slash before it played, single notes included.",
+      "tags": [
+        "beats",
+        "rhythm-slashes",
+        "chords"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/convert.rs",
+      "name": "convert.rs",
+      "type": "file",
+      "filePath": "src/convert.rs",
+      "summary": "One of a Power Tab file's two scores (guitar or bass) as OxiGuitar's score: bars shared by every track, a track per guitar. Power Tab lays music out in systems; a system's barlines sit at position indices, and each staff has two voices of positions; guitars are put on staves (or on the rhythm slashes above them) by \"guitar in\" marks, which hold from their position until changed, and several guitars can play one staff.",
+      "tags": [
+        "convert",
+        "score",
+        "power-tab-editor-2"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/convert.rs:Part",
+      "name": "Part",
+      "type": "class",
+      "filePath": "src/convert.rs",
+      "summary": "One score of the file, converted: OxiGuitar's score with its bars shared by every track, and whether a tempo marker set the tempo at the start.",
+      "tags": [
+        "convert",
+        "data"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/convert.rs:part",
+      "name": "part",
+      "type": "function",
+      "filePath": "src/convert.rs",
+      "summary": "A score of the file as OxiGuitar's: each guitar becomes a track following its guitar-ins (or the rhythm slashes above the staves), bars shared by every track, tempo markers, chord names, dynamics and directions placed by position. Guitars that play nowhere are left out, unless `idle` asks for them (a file with no music at all).",
+      "tags": [
+        "convert",
+        "tracks"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/log.rs",
+      "name": "log.rs",
+      "type": "file",
+      "filePath": "src/log.rs",
+      "summary": "What a file holds that the score can't carry, and what was read in a way of its own: one entry per kind, counted, with the first place it happened, as the plugin guide asks.",
+      "tags": [
+        "log",
+        "losses"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/log.rs:Log",
+      "name": "Log",
+      "type": "class",
+      "filePath": "src/log.rs",
+      "summary": "A log being written: what a file holds that the score can't carry, and what was read in a way of its own: one entry per kind, counted, with the first place it happened.",
+      "tags": [
+        "log"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/log.rs:place",
+      "name": "place",
+      "type": "function",
+      "filePath": "src/log.rs",
+      "summary": "\"bar 12 of the guitar score\", as places read.",
+      "tags": [
+        "log"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/merge.rs",
+      "name": "merge.rs",
+      "type": "file",
+      "filePath": "src/merge.rs",
+      "summary": "The guitar score and the bass score joined into one. Power Tab keeps them apart, each with its own systems, bars and repeats; OxiGuitar's tracks share one row of bars. When both have the same bars, the bass tracks are simply added; when they repeat differently, both are first written out as they play (OxiGuitar's own playing order), so each bar of one meets the bar the other plays with it.",
+      "tags": [
+        "merge",
+        "score"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/merge.rs:join",
+      "name": "join",
+      "type": "function",
+      "filePath": "src/merge.rs",
+      "summary": "The two scores as one: the guitar score's bars, header and tempo, and every track of both. When both have the same bars, the bass tracks are simply added; when they repeat differently, both are first written out as they play.",
+      "tags": [
+        "merge",
+        "entry-point"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/merge.rs:unfold",
+      "name": "unfold",
+      "type": "function",
+      "filePath": "src/merge.rs",
+      "summary": "Writes a score out as it plays: a bar for every bar played, with no repeats, endings or jumps left.",
+      "tags": [
+        "merge",
+        "repeats"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/ci.yml",
+      "name": "ci.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/ci.yml",
+      "summary": "Formatting, lint, tests and licence check. The final job, ci-success, passes only if every other job passed; branch rules require it before anything merges into develop or main.",
+      "tags": [
+        "ci",
+        "github-actions"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/docs.yml",
+      "name": "docs.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/docs.yml",
+      "summary": "The manual (docs/manual/), mdBook, on GitHub Pages: on pull requests that touch it, built so broken links and missing pages show up before the merge; on pushes to main that touch it (so it describes the released plugin), and by hand, published.",
+      "tags": [
+        "docs",
+        "mdbook",
+        "github-pages"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/fuzz.yml",
+      "name": "fuzz.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/fuzz.yml",
+      "summary": "Fuzzes the reader (fuzz/README.md): four minutes on a pull request that touches it, as long as asked when started by hand.",
+      "tags": [
+        "fuzz",
+        "github-actions"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/publish.yml",
+      "name": "publish.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/publish.yml",
+      "summary": "Tells the package repositories when the maintainer publishes a release (#165): the work is oxiguitar-packages' reusable workflow plugin-publish.yml, which checks the release holds every file and sum, then sends the event. It needs the secret PACKAGES_TOKEN.",
+      "tags": [
+        "publish",
+        "packages"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/release.yml",
+      "name": "release.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/release.yml",
+      "summary": "Test builds and releases (#165, #384): the work is oxiguitar-packages' reusable workflow plugin-release.yml, which runs build-oxp.sh on Linux (x86_64, ARM64), Windows (x86_64, ARM64) and macOS and makes, from the plugin file, a zip per target, a .deb and an .rpm, a per-user Windows installer, a macOS .pkg and SHA256SUMS.",
+      "tags": [
+        "release",
+        "packages"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:CHANGELOG.md",
+      "name": "CHANGELOG.md",
+      "type": "document",
+      "filePath": "CHANGELOG.md",
+      "summary": "Every version's changes, in Keep a Changelog's form: the plugin's own number, the interface it uses in manifest.json and in the release notes.",
+      "tags": [
+        "changelog",
+        "docs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:CLAUDE.md",
+      "name": "CLAUDE.md",
+      "type": "document",
+      "filePath": "CLAUDE.md",
+      "summary": "The standing rules for agent sessions working on this repository: part of OxiGuitar, the project directives, the test workflow, the GitHub work rules and the plugin ecosystem.",
+      "tags": [
+        "agents",
+        "rules"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:CONTRIBUTING.md",
+      "name": "CONTRIBUTING.md",
+      "type": "document",
+      "filePath": "CONTRIBUTING.md",
+      "summary": "How to contribute: the one test runner every repository has, the corpus, the Features page and how to report a problem.",
+      "tags": [
+        "contributing",
+        "docs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:README.md",
+      "name": "README.md",
+      "type": "document",
+      "filePath": "README.md",
+      "summary": "What the plugin is: OxiGuitar opens the files of Power Tab Editor — the `.ptb` files Ultimate Guitar and other sites still host by the thousand — and writes them too, so a song made or changed in OxiGuitar opens in Power Tab Editor, Power Tab Editor 2 and TuxGuitar.",
+      "tags": [
+        "readme",
+        "docs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:Cargo.toml",
+      "name": "Cargo.toml",
+      "type": "config",
+      "filePath": "Cargo.toml",
+      "summary": "The crate (oxiguitar-powertab-plugin, GPL-3.0-or-later): the OxiGuitar SDK and score model by git at v0.29.3 (interface 3.2), encoding_rs for the Windows-1252 texts and oxiguitar-play for the order bars are played in; the workspace, lint and release policy.",
+      "tags": [
+        "cargo",
+        "dependencies"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:clippy.toml",
+      "name": "clippy.toml",
+      "type": "config",
+      "filePath": "clippy.toml",
+      "summary": "Clippy's settings: the MSRV (1.99) and the lints allowed in tests.",
+      "tags": [
+        "clippy",
+        "lint"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:deny.toml",
+      "name": "deny.toml",
+      "type": "config",
+      "filePath": "deny.toml",
+      "summary": "cargo-deny's policy: licences, advisories, sources and bans.",
+      "tags": [
+        "deny",
+        "licences"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:manifest.json",
+      "name": "manifest.json",
+      "type": "config",
+      "filePath": "manifest.json",
+      "summary": "The plugin manifest: id oxiguitar.powertab, interface 3.2, the ptb format (.ptb, read and write) recognised by the \"ptab\" signature without loading the plugin.",
+      "tags": [
+        "manifest",
+        "plugin"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:rustfmt.toml",
+      "name": "rustfmt.toml",
+      "type": "config",
+      "filePath": "rustfmt.toml",
+      "summary": "rustfmt's settings: edition 2024, width 100 and the shorthand field init — the format every commit keeps.",
+      "tags": [
+        "rustfmt",
+        "format"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:build-oxp.sh",
+      "name": "build-oxp.sh",
+      "type": "file",
+      "filePath": "build-oxp.sh",
+      "summary": "Builds the plugin's release file for the system this runs on: dist/powertab-VERSION-SYSTEM-ARCH.oxp (such as dist/powertab-0.1.0-linux-x86_64.oxp), named the way OxiGuitar's plugins are. On macOS it builds both processors and joins them into one universal file. The release workflow runs it on each system.",
+      "tags": [
+        "build",
+        "packaging"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:build-oxp.sh:pack",
+      "name": "pack",
+      "type": "function",
+      "filePath": "build-oxp.sh",
+      "summary": "The .oxp file (mateusrdp/oxiguitar#347): an uncompressed tar archive holding manifest.json first, the library second as plugin.so, plugin.dll or plugin.dylib, then the ui and assets folders beside the manifest, if there are any.",
+      "tags": [
+        "build",
+        "packaging"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build-oxp.sh:build",
+      "name": "build",
+      "type": "function",
+      "filePath": "build-oxp.sh",
+      "summary": "The release build itself: cargo rustc --locked --release --features oxp --crate-type cdylib, for one target.",
+      "tags": [
+        "build"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/README.md",
+      "name": "README.md",
+      "type": "document",
+      "filePath": "docs/manual/src/README.md",
+      "summary": "The manual's front page: what the plugin is — Power Tab Editor's format opens like any other score: view, play, edit, save as Guitar Pro, MusicXML or any other format OxiGuitar writes.",
+      "tags": [
+        "manual",
+        "docs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/SUMMARY.md",
+      "name": "SUMMARY.md",
+      "type": "document",
+      "filePath": "docs/manual/src/SUMMARY.md",
+      "summary": "The manual's table of contents: how to use it, architecture and strategy, requirements and assumptions, installing, features and their tests, testing, credits.",
+      "tags": [
+        "manual",
+        "toc"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/credits.md",
+      "name": "credits.md",
+      "type": "document",
+      "filePath": "docs/manual/src/credits.md",
+      "summary": "The people whose work this plugin is built on: above all Brad Larsen, who made Power Tab Editor, and Cameron White and the Power Tab Editor 2 contributors, who kept its files readable.",
+      "tags": [
+        "manual",
+        "credits"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/features.md",
+      "name": "features.md",
+      "type": "document",
+      "filePath": "docs/manual/src/features.md",
+      "summary": "Every feature and the tests that check it: recognising the files, reading them as stored, the song's details, guitars as tracks, bars and what they share, notes and their effects, chords, dynamics and texts, the two scores joined, what is left out named, writing, the layout, round trips, damaged files, your corpus, the newest OxiGuitar and the plugin file.",
+      "tags": [
+        "manual",
+        "features",
+        "tests"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/how-it-works.md",
+      "name": "how-it-works.md",
+      "type": "document",
+      "filePath": "docs/manual/src/how-it-works.md",
+      "summary": "Architecture and strategy: the reader is our own code, a port of Power Tab Editor 2's, reading in three steps (the file as it is stored, each score as OxiGuitar's, the two scores joined) and writing back in Power Tab Editor 1.7's form, numbered as Power Tab Editor 1.7 does.",
+      "tags": [
+        "manual",
+        "architecture"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/install.md",
+      "name": "install.md",
+      "type": "document",
+      "filePath": "docs/manual/src/install.md",
+      "summary": "Installing the plugin: you need OxiGuitar first; this page is about the Power Tab plugin.",
+      "tags": [
+        "manual",
+        "install"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/requirements.md",
+      "name": "requirements.md",
+      "type": "document",
+      "filePath": "docs/manual/src/requirements.md",
+      "summary": "Requirements and assumptions: what the plugin needs and what it assumes of a file.",
+      "tags": [
+        "manual",
+        "requirements"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/testing.md",
+      "name": "testing.md",
+      "type": "document",
+      "filePath": "docs/manual/src/testing.md",
+      "summary": "Testing: every test runs with one command, on your own machine, and anyone can run it; when something fails, it tells you how to report it.",
+      "tags": [
+        "manual",
+        "testing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/use-cases.md",
+      "name": "use-cases.md",
+      "type": "document",
+      "filePath": "docs/manual/src/use-cases.md",
+      "summary": "How to use it: check it is installed, open a Power Tab file, save it as another format.",
+      "tags": [
+        "manual",
+        "use-cases"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:fuzz/Cargo.toml",
+      "name": "Cargo.toml",
+      "type": "config",
+      "filePath": "fuzz/Cargo.toml",
+      "summary": "The fuzz target's own package (oxiguitar-powertab-fuzz, not published), with libfuzzer-sys and the plugin itself.",
+      "tags": [
+        "fuzz",
+        "cargo"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:fuzz/README.md",
+      "name": "README.md",
+      "type": "document",
+      "filePath": "fuzz/README.md",
+      "summary": "How to fuzz: one target, run with cargo-fuzz on nightly Rust from this folder — `read`: any bytes as a Power Tab file, an error or a score that holds together, never a panic; a score that reads is written and read again. `seeds.sh` copies the repository's fixtures into `corpus/`.",
+      "tags": [
+        "fuzz",
+        "docs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:fuzz/seeds.sh",
+      "name": "seeds.sh",
+      "type": "file",
+      "filePath": "fuzz/seeds.sh",
+      "summary": "Seeds the fuzz target with the repository's own fixtures: copies fixtures/powertab-editor/*.ptb into corpus/read/, so a fuzz run starts from files Power Tab Editor 2's own tests say are valid.",
+      "tags": [
+        "fuzz",
+        "seeds",
+        "fixtures"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.gitattributes",
+      "name": ".gitattributes",
+      "type": "config",
+      "filePath": ".gitattributes",
+      "summary": "Git's line-ending policy: the fixtures are never converted, so Windows checkouts read and compare the same bytes.",
+      "tags": [
+        "git",
+        "fixtures"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.github/dependabot.yml",
+      "name": "dependabot.yml",
+      "type": "config",
+      "filePath": ".github/dependabot.yml",
+      "summary": "Dependabot: weekly version updates for the Rust crates and the workflows' actions, as pull requests into develop; OxiGuitar's own crates (from a git tag, moved by hand) are left alone.",
+      "tags": [
+        "dependabot",
+        "deps"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.github/pull_request_template.md",
+      "name": "pull_request_template.md",
+      "type": "document",
+      "filePath": ".github/pull_request_template.md",
+      "summary": "The pull request template: what changed (linking the issue or roadmap item), how to try it, and the checklist — tests, docs, CHANGELOG and ROADMAP.",
+      "tags": [
+        "pr",
+        "template"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/design.md",
+      "name": "design.md",
+      "type": "document",
+      "filePath": "docs/design.md",
+      "summary": "The design decisions, as Mateus made them: reading and writing (1.7's form, nothing older), Power Tab Editor 1.0 to 1.7 only, no library — the reader ported from Power Tab Editor 2, TuxGuitar's importer read as a second opinion, one plugin one format, the core untouched — and the file, score, merge, writing, losses and tests sections.",
+      "tags": [
+        "design",
+        "decisions"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:docs/manual/book.toml",
+      "name": "book.toml",
+      "type": "config",
+      "filePath": "docs/manual/book.toml",
+      "summary": "The mdBook configuration for the manual: the book's title and the GitHub Pages site.",
+      "tags": [
+        "mdbook",
+        "manual"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:fixtures/powertab-editor/NOTICE",
+      "name": "NOTICE",
+      "type": "document",
+      "filePath": "fixtures/powertab-editor/NOTICE",
+      "summary": "Power Tab Editor 2's test files: copied unchanged from its repository at commit e3e4686 (1 Dec 2026), folder test/formats/powertab_old/data/, GPL-3.0-or-later, Cameron White and its contributors. OxiGuitar's tests read them to check it reads what Power Tab Editor 2's own tests say they hold, that damaged copies are refused without a panic, and to seed the fuzzer.",
+      "tags": [
+        "fixtures",
+        "licence",
+        "attribution"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:fuzz/fuzz_targets/read.rs",
+      "name": "read.rs",
+      "type": "file",
+      "filePath": "fuzz/fuzz_targets/read.rs",
+      "summary": "The read fuzz target: any bytes, read as a Power Tab file — an error or a score that holds together, never a panic, a hang or an allocation of what the file claims; and a score that reads writes as a file that reads.",
+      "tags": [
+        "fuzz",
+        "target",
+        "read"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/alternate_endings.ptb",
+      "name": "alternate_endings.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/alternate_endings.ptb",
+      "summary": "Power Tab Editor 2's test file for alternate endings: its bars carry the endings, read into the score as the endings bitmask (endings 2 and 3 here).",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/barlines.ptb",
+      "name": "barlines.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/barlines.ptb",
+      "summary": "Power Tab Editor 2's test file for barlines: a double barline, a rehearsal sign (A \"Intro\"), a key signature (D minor, two sharps) and a 5/8 time signature.",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/bends.ptb",
+      "name": "bends.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/bends.ptb",
+      "summary": "Power Tab Editor 2's test file for bends: a bend and hold of three quarter steps (up 150 cents) and a bend with an immediate release.",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/chord_diagrams.ptb",
+      "name": "chord_diagrams.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/chord_diagrams.ptb",
+      "summary": "Power Tab Editor 2's test file for chord diagrams: A (a barre chord at the fifth fret) and Asus2, read highest string first.",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/chordtext.ptb",
+      "name": "chordtext.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/chordtext.ptb",
+      "summary": "Power Tab Editor 2's test file for chord names: \"(F#maj7add9…#11/Bb)\" and \"C/F\".",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/directions.ptb",
+      "name": "directions.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/directions.ptb",
+      "summary": "Power Tab Editor 2's test file for directions: Coda and Segno on the first bar.",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/floating_text.ptb",
+      "name": "floating_text.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/floating_text.ptb",
+      "summary": "Power Tab Editor 2's test file for floating text: foo, bar and baz on the second system's bar, foo and baz sharing a place.",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/guitar_ins.ptb",
+      "name": "guitar_ins.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/guitar_ins.ptb",
+      "summary": "Power Tab Editor 2's test file for guitar-ins: Guitar 1 plays the first staff from the start; the second staff, no guitar plays until the second bar, becomes a muted track of its own.",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/guitars.ptb",
+      "name": "guitars.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/guitars.ptb",
+      "summary": "Power Tab Editor 2's test file for guitars: two guitars of the guitar score and one of the bass score, no music in the file so all three are kept — names, a seven-string, a four-string, electric guitar (clean).",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/merge_multibar_rests.ptb",
+      "name": "merge_multibar_rests.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/merge_multibar_rests.ptb",
+      "summary": "Power Tab Editor 2's test file for multibar rests of both scores: eleven bars, notes in the first two and the ninth, multibar rests between.",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/notes.ptb",
+      "name": "notes.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/notes.ptb",
+      "summary": "Power Tab Editor 2's test file for notes and their effects: a tapped harmonic at the 15th fret, ghost, hammer-pull, a trill, a natural harmonic and a bassa octave mark.",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/positions.ptb",
+      "name": "positions.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/positions.ptb",
+      "summary": "Power Tab Editor 2's test file for positions: a double-dotted half with an up arpeggio and pick stroke, vibrato and let ring, an eighth rest, and a multibar rest of three bars.",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/song_header.ptb",
+      "name": "song_header.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/song_header.ptb",
+      "summary": "Power Tab Editor 2's test file for the song header: title, artist, author, lyricist, transcriber, copyright and notes, a video release (its title the album), the arranger and the lyrics among the notices.",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/staves.ptb",
+      "name": "staves.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/staves.ptb",
+      "summary": "Power Tab Editor 2's test file for staves, clefs and dynamics: the guitar on the first staff (Treble8vb), a seven-string bass staff (Bass8vb) no guitar plays as a muted track, and an MP dynamic.",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/tempo_markers.ptb",
+      "name": "tempo_markers.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/tempo_markers.ptb",
+      "summary": "Power Tab Editor 2's test file for tempo markers: 99 half notes a minute (198 quarter), the label \"Fast Rock\" and a triplet feel (sixteenth).",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/tremolo_bars.ptb",
+      "name": "tremolo_bars.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/tremolo_bars.ptb",
+      "summary": "Power Tab Editor 2's test file for tremolo bars: a whammy dive and release of six quarter steps, down 300 cents.",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/powertab-editor/volume_swells.ptb",
+      "name": "volume_swells.ptb",
+      "type": "file",
+      "filePath": "fixtures/powertab-editor/volume_swells.ptb",
+      "summary": "Power Tab Editor 2's test file for volume swells: from ppp to fff, read as a fade in.",
+      "tags": [
+        "fixtures",
+        "powertab-editor-2",
+        "ptb"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/apt-install.sh",
+      "type": "file",
+      "name": "apt-install.sh",
+      "filePath": "scripts/apt-install.sh",
+      "summary": "Installs packages on a GitHub Actions Ubuntu runner without letting a bad mirror fail the job: apt is never stopped for being slow, only for being stuck — its download folders are watched and it is stopped and retried when they stop growing, each retry moves the used mirror to the back of the list, and what a try downloaded stays in apt's cache. The same file in every OxiGuitar repository.",
+      "tags": [
+        "ci",
+        "shell",
+        "apt",
+        "infrastructure"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/apt-install.sh:rotate_mirrors",
+      "type": "function",
+      "name": "rotate_mirrors",
+      "filePath": "scripts/apt-install.sh",
+      "lineRange": [
+        95,
+        124
+      ],
+      "summary": "Moves the mirror with the best priority to the back of /etc/apt/apt-mirrors.txt and renumbers the list, so the next try fetches from a different mirror; mirrors without a priority count as last, as apt does.",
+      "tags": [
+        "apt",
+        "mirrors",
+        "ci"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/apt-install.sh:watched_apt",
+      "type": "function",
+      "name": "watched_apt",
+      "filePath": "scripts/apt-install.sh",
+      "lineRange": [
+        66,
+        91
+      ],
+      "summary": "Runs apt-get in the background while watching the bytes in its download folders: returns apt's status when it finishes, or 124 after killing it when nothing has downloaded for STALL seconds (default 120).",
+      "tags": [
+        "apt",
+        "watchdog",
+        "ci"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/apt-install.sh:downloaded",
+      "name": "downloaded",
+      "type": "function",
+      "filePath": "scripts/apt-install.sh",
+      "summary": "Bytes in apt's download folders, partial files included — what watched_apt measures to tell whether apt is still downloading or has stalled.",
+      "tags": [
+        "shell",
+        "apt",
+        "helper"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/contract.rs",
+      "name": "contract.rs",
+      "type": "file",
+      "filePath": "tests/contract.rs",
+      "summary": "The contract suite: builds this crate as an `.oxp` file and checks it through OxiGuitar's own plugin host, as the app would load it.",
+      "tags": [
+        "tests",
+        "contract"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/corpus.rs",
+      "name": "corpus.rs",
+      "type": "file",
+      "filePath": "tests/corpus.rs",
+      "summary": "The test corpus: every Power Tab file in it reads into a score that holds together and crosses the plugin interface unchanged, and written back it settles: the second trip reads as the first. Any other file is left alone; with no corpus it checks nothing (unless OXIGUITAR_CORPUS_REQUIRED is set).",
+      "tags": [
+        "tests",
+        "corpus"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/damaged_files.rs",
+      "name": "damaged_files.rs",
+      "type": "file",
+      "filePath": "tests/damaged_files.rs",
+      "summary": "Damaged files: every fixture cut short at every length and with bytes changed thousands of times reads as a score or an error, never a panic (FMT-1); what reads also writes, without a panic.",
+      "tags": [
+        "tests",
+        "damaged-files",
+        "fuzz"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/powertab_editor_files.rs",
+      "name": "powertab_editor_files.rs",
+      "type": "file",
+      "filePath": "tests/powertab_editor_files.rs",
+      "summary": "Power Tab Editor 2's own test files (fixtures/powertab-editor/), read as its tests say they read, in OxiGuitar's terms: the song header, guitars as tracks, barlines and signatures, tempo markers, alternate endings, directions, staves and dynamics, positions, notes, guitar-ins, chord names and diagrams, bends, floating text, multibar rests, volume swells and tremolo bars.",
+      "tags": [
+        "tests",
+        "fixtures",
+        "interop"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/read_write.rs",
+      "name": "read_write.rs",
+      "type": "file",
+      "filePath": "tests/read_write.rs",
+      "summary": "Writing: what is written reads back. Power Tab Editor 2's test files come back as they were read (or, where Power Tab's layout can't say it twice, settle after one trip), and a score using everything Power Tab holds comes back exactly.",
+      "tags": [
+        "tests",
+        "round-trip"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:tests/suite.json",
+      "name": "suite.json",
+      "type": "config",
+      "filePath": "tests/suite.json",
+      "summary": "The repository's tests, described for scripts/test-all.py: the plugin, its corpus use and the stages every repository runs.",
+      "tags": [
+        "tests",
+        "suite"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/support/corpus.rs",
+      "name": "corpus.rs",
+      "type": "file",
+      "filePath": "tests/support/corpus.rs",
+      "summary": "The test corpus support, included with #[path]: finds the corpus (OXIGUITAR_CORPUS, or corpus/files/), walks it recursively, takes the files a test understands and skips the rest, checks every file even after one fails, and writes corpus-NAME.json for the runner's summary.",
+      "tags": [
+        "tests",
+        "corpus",
+        "support"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/test-all.py",
+      "type": "file",
+      "name": "test-all.py",
+      "filePath": "scripts/test-all.py",
+      "summary": "Runs every test of the repository with one command, on your own corpus: cargo test over the whole workspace with a progress bar, the plugin against the newest release of OxiGuitar (fetched into a shared cache, built, checked with oxiguitar-plugin-test, and corpus files converted through oxiguitar-cli), the extra stages tests/suite.json names, and a check that every feature on the manual's Features page has a test. Writes summary.md, test-all.log and corpus-*.json to target/test-all/<time>/; exit 0 passed, 1 failed, 2 could not start. The same file in every OxiGuitar repository.",
+      "tags": [
+        "testing",
+        "python",
+        "ci",
+        "corpus"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Python 3.8+, standard library only; long-running commands are streamed line by line into the log while a progress bar redraws on the terminal."
+    },
+    {
+      "id": "class:scripts/test-all.py:Cargo",
+      "type": "class",
+      "name": "Cargo",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        312,
+        469
+      ],
+      "summary": "Drives cargo for the Rust half of the run: builds every test binary with cargo test --no-run (learning which package and target each one is from the JSON compiler-artifact messages), lists the tests that would run and the ignored ones, then runs them with --no-fail-fast, parsing results, failure output and crashes as they stream.",
+      "tags": [
+        "cargo",
+        "testing",
+        "rust"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:scripts/test-all.py:Out",
+      "type": "class",
+      "name": "Out",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        69,
+        136
+      ],
+      "summary": "The terminal and the log file: every line goes to both, with colour and a redrawn progress bar on a real terminal (or a line every 30 s otherwise), a lock so streamed output from threads stays intact, and ANSI sequences turned on for Windows consoles.",
+      "tags": [
+        "output",
+        "logging",
+        "progress-bar"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:build_plugin_files",
+      "type": "function",
+      "name": "build_plugin_files",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        773,
+        799
+      ],
+      "summary": "Builds this repository's plugins as .oxp files for this system (or the bare library for an older core that reads it), packing each with pack_plugin.",
+      "tags": [
+        "build",
+        "plugin",
+        "oxp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:cache_dir",
+      "type": "function",
+      "name": "cache_dir",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        686,
+        697
+      ],
+      "summary": "Where fetched releases of the core are kept between runs, shared by every OxiGuitar repository on the machine (~/.cache/oxiguitar-test-all, the macOS and Windows cache folders, or OXIGUITAR_TEST_CACHE).",
+      "tags": [
+        "cache",
+        "platform",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:cargo_with_progress",
+      "type": "function",
+      "name": "cargo_with_progress",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        668,
+        683
+      ],
+      "summary": "Runs a cargo command with --message-format=json-render-diagnostics, counting compiler-artifact messages to drive a progress bar.",
+      "tags": [
+        "cargo",
+        "progress-bar",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:check_features",
+      "type": "function",
+      "name": "check_features",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        589,
+        619
+      ],
+      "summary": "Checks every feature on the Features page names at least one test and every test it names exists; tokens may be system-qualified (linux:...) or name a stage:, and tests for other systems are listed separately, not as problems.",
+      "tags": [
+        "features",
+        "validation",
+        "testing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:corpus_through_core",
+      "type": "function",
+      "name": "corpus_through_core",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        880,
+        971
+      ],
+      "summary": "The big corpus stage: every corpus file through the newest core's oxiguitar-cli in a scratch OXIGUITAR_HOME — detected, read with info, then converted to each of our formats and read back twice more, the third trip changing nothing the second wrote; writes corpus-through-core.json with a failure per file (size, SHA-256, last error lines).",
+      "tags": [
+        "corpus",
+        "conversion",
+        "testing",
+        "cli"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/test-all.py:describe_corpus",
+      "type": "function",
+      "name": "describe_corpus",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        262,
+        280
+      ],
+      "summary": "Walks the corpus folder recursively and logs every file's path, size and SHA-256 (skipping hashes above 64 MB), returning totals by extension for the summary.",
+      "tags": [
+        "corpus",
+        "hashing",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:env_info",
+      "type": "function",
+      "name": "env_info",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        977,
+        1013
+      ],
+      "summary": "The environment block of the summary: runner version, repository, date, system, python, rustc, cargo, git commit, branch and dirty state, options, set OXIGUITAR_* variables, and corpus totals.",
+      "tags": [
+        "reporting",
+        "environment",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:fetch_readers",
+      "type": "function",
+      "name": "fetch_readers",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        863,
+        877
+      ],
+      "summary": "Downloads the newest releases of other format plugins through the core release's own scripts/released-plugins.sh, so files of their formats can be written in ours.",
+      "tags": [
+        "readers",
+        "download",
+        "corpus"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:info_text",
+      "type": "function",
+      "name": "info_text",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        830,
+        848
+      ],
+      "summary": "oxiguitar-cli info --bars on a score file: the score's structure bar by bar, with the file's own name replaced by FILE and the import log left out, so two readings of the same file compare equal.",
+      "tags": [
+        "cli",
+        "comparison",
+        "corpus"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:latest_core_tag",
+      "type": "function",
+      "name": "latest_core_tag",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        629,
+        651
+      ],
+      "summary": "The tag of the newest published release of OxiGuitar (pre-releases count, until v1.0): GitHub's releases API first, falling back to git ls-remote when the API does not answer.",
+      "tags": [
+        "github",
+        "releases",
+        "network"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        1159,
+        1385
+      ],
+      "summary": "The entry point: parses options, loads suite.json, sets up the corpus and environment, skips everything for a plugin of another system, then runs the setup steps, the cargo build, list and run, the plugin stages (core, plugin files, contract, corpus through the core), suite.json's extra stages, the features-page check, and writes the summary; returns 0 passed, 1 failed, 2 could not start.",
+      "tags": [
+        "entry-point",
+        "orchestration",
+        "testing"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/test-all.py:pack_plugin",
+      "type": "function",
+      "name": "pack_plugin",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        749,
+        770
+      ],
+      "summary": "Writes a plugin .oxp file: an uncompressed ustar tar of the manifest as manifest.json, the built library as plugin.so, plugin.dll or plugin.dylib, then the ui and assets folders in name order — the file format OxiGuitar 0.23 and later read.",
+      "tags": [
+        "packaging",
+        "tar",
+        "oxp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:parse_features",
+      "type": "function",
+      "name": "parse_features",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        558,
+        579
+      ],
+      "summary": "Reads the manual's Features page tables into (feature, [test ids]) rows, taking the test names from the Tests column's backticked tokens.",
+      "tags": [
+        "features",
+        "parsing",
+        "documentation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:plugin_names",
+      "type": "function",
+      "name": "plugin_names",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        851,
+        860
+      ],
+      "summary": "The names this repository's plugin manifests give (what oxiguitar-cli detect prints), read from each manifest.",
+      "tags": [
+        "plugin",
+        "manifest",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:prepare_core",
+      "type": "function",
+      "name": "prepare_core",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        700,
+        735
+      ],
+      "summary": "A checkout of the core — the newest release into the shared cache, or the --core DIR the user gives — with oxiguitar-cli and oxiguitar-plugin-test built; returns None with a note when it cannot be had (no network, or the core does not build here).",
+      "tags": [
+        "core",
+        "build",
+        "cache"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_capture",
+      "type": "function",
+      "name": "run_capture",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        151,
+        164
+      ],
+      "summary": "Runs a short command and returns (exit status, output), never raising: 127 when the program is not found, 124 on timeout, 126 on other OS errors. Resolves the program along PATH first, so Windows does not pick up System32's bash before Git's.",
+      "tags": [
+        "subprocess",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_contract",
+      "type": "function",
+      "name": "run_contract",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        802,
+        827
+      ],
+      "summary": "Runs the newest core's oxiguitar-plugin-test checker on each built plugin file, with the plugins they need beside them (--with), collecting FAIL lines; skipped when the checker cannot load them.",
+      "tags": [
+        "contract",
+        "testing",
+        "plugin"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_setup",
+      "type": "function",
+      "name": "run_setup",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        523,
+        549
+      ],
+      "summary": "Runs a setup step from suite.json before the build: fetches or builds something the tests need, and with env_from_stdout turns the step's last printed line into an environment variable for everything after it.",
+      "tags": [
+        "testing",
+        "setup",
+        "suite"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_stage",
+      "type": "function",
+      "name": "run_stage",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        475,
+        520
+      ],
+      "summary": "Runs one command from suite.json's stages: skipped when it is for another system, needs a missing tool, or its ready check fails; an advisory stage (a speed budget) that fails is reported but does not fail the run.",
+      "tags": [
+        "testing",
+        "stages",
+        "suite"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:stream",
+      "type": "function",
+      "name": "stream",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        167,
+        183
+      ],
+      "summary": "Runs a long command, sending every output line to the log and to a callback as it arrives, and returns its exit status (127 when the program is missing).",
+      "tags": [
+        "subprocess",
+        "streaming",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:tail",
+      "type": "function",
+      "name": "tail",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        1027,
+        1044
+      ],
+      "summary": "The lines worth reading of a failure: backtraces left out (they are in the log), head and tail kept when there are too many.",
+      "tags": [
+        "reporting",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:this_os",
+      "type": "function",
+      "name": "this_os",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        209,
+        218
+      ],
+      "summary": "The OS the tests are built for and run on — linux, macos or windows — read from the Rust host triple, falling back to platform.system().",
+      "tags": [
+        "platform",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:write_summary",
+      "type": "function",
+      "name": "write_summary",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        1047,
+        1153
+      ],
+      "summary": "Writes target/test-all/<time>/summary.md: the result line, environment table, stage table, failure details, contract failures, per-corpus-test tables with failing files and their hashes, the features-page check, and the 'Reporting a problem' steps; returns whether everything passed.",
+      "tags": [
+        "reporting",
+        "summary",
+        "documentation"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/chord.rs",
+      "target": "function:src/chord.rs:spell",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/chord.rs",
+      "target": "function:src/chord.rs:name",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/chord.rs",
+      "target": "function:src/chord.rs:parse",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "class:src/lib.rs:PowerTab",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:read",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:read_score",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:write",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:write_score",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/out.rs",
+      "target": "class:src/out.rs:Out",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/ptb.rs",
+      "target": "class:src/ptb.rs:Document",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/ptb.rs",
+      "target": "function:src/ptb.rs:read",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/ptb.rs",
+      "target": "function:src/ptb.rs:write",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/stream.rs",
+      "target": "class:src/stream.rs:Stream",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/time.rs",
+      "target": "function:src/time.rs:value",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/time.rs",
+      "target": "function:src/time.rs:rests",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/write.rs",
+      "target": "function:src/write.rs:write",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/write.rs",
+      "target": "function:src/write.rs:write_score",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/write.rs",
+      "target": "class:src/write.rs:Layout",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/beats.rs",
+      "target": "class:src/beats.rs:Slot",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/beats.rs",
+      "target": "function:src/beats.rs:position",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/beats.rs",
+      "target": "function:src/beats.rs:fit",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/beats.rs",
+      "target": "function:src/beats.rs:tuplets",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/beats.rs",
+      "target": "function:src/beats.rs:slashes",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/convert.rs",
+      "target": "class:src/convert.rs:Part",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/convert.rs",
+      "target": "function:src/convert.rs:part",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/log.rs",
+      "target": "class:src/log.rs:Log",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/log.rs",
+      "target": "function:src/log.rs:place",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/merge.rs",
+      "target": "function:src/merge.rs:join",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/merge.rs",
+      "target": "function:src/merge.rs:unfold",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:build-oxp.sh",
+      "target": "function:build-oxp.sh:pack",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:build-oxp.sh",
+      "target": "function:build-oxp.sh:build",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:scripts/apt-install.sh",
+      "target": "function:scripts/apt-install.sh:rotate_mirrors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/apt-install.sh",
+      "target": "function:scripts/apt-install.sh:watched_apt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "class:scripts/test-all.py:Cargo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "class:scripts/test-all.py:Out",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:build_plugin_files",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:cache_dir",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:cargo_with_progress",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:check_features",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:corpus_through_core",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:describe_corpus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:env_info",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:fetch_readers",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:info_text",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:latest_core_tag",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:pack_plugin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:parse_features",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:plugin_names",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:prepare_core",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_capture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_contract",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_setup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_stage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:stream",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:tail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:this_os",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:write_summary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/apt-install.sh",
+      "target": "function:scripts/apt-install.sh:downloaded",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:scripts/apt-install.sh",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:scripts/test-all.py",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:tests/suite.json",
+      "target": "file:scripts/test-all.py",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/testing.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:scripts/test-all.py",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/chord.rs",
+      "target": "function:src/chord.rs:spell",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/chord.rs",
+      "target": "function:src/chord.rs:name",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/chord.rs",
+      "target": "function:src/chord.rs:parse",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "class:src/lib.rs:PowerTab",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:read",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:read_score",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:write",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:write_score",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/out.rs",
+      "target": "class:src/out.rs:Out",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/ptb.rs",
+      "target": "class:src/ptb.rs:Document",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/ptb.rs",
+      "target": "function:src/ptb.rs:read",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/ptb.rs",
+      "target": "function:src/ptb.rs:write",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/stream.rs",
+      "target": "class:src/stream.rs:Stream",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/time.rs",
+      "target": "function:src/time.rs:value",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/time.rs",
+      "target": "function:src/time.rs:rests",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/write.rs",
+      "target": "function:src/write.rs:write",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/write.rs",
+      "target": "function:src/write.rs:write_score",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/write.rs",
+      "target": "class:src/write.rs:Layout",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/beats.rs",
+      "target": "class:src/beats.rs:Slot",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/beats.rs",
+      "target": "function:src/beats.rs:position",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/beats.rs",
+      "target": "function:src/beats.rs:fit",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/beats.rs",
+      "target": "function:src/beats.rs:tuplets",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/beats.rs",
+      "target": "function:src/beats.rs:slashes",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/convert.rs",
+      "target": "class:src/convert.rs:Part",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/convert.rs",
+      "target": "function:src/convert.rs:part",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/log.rs",
+      "target": "class:src/log.rs:Log",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/log.rs",
+      "target": "function:src/log.rs:place",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/merge.rs",
+      "target": "function:src/merge.rs:join",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/merge.rs",
+      "target": "function:src/merge.rs:unfold",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "config:Cargo.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:clippy.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:deny.toml",
+      "target": "config:Cargo.toml",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:.github/dependabot.yml",
+      "target": "config:Cargo.toml",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:manifest.json",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:rustfmt.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "config:Cargo.toml",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "pipeline:.github/workflows/ci.yml",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:.github/pull_request_template.md",
+      "target": "document:CHANGELOG.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:fuzz/README.md",
+      "target": "file:fuzz/fuzz_targets/read.rs",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/README.md",
+      "target": "document:docs/manual/src/use-cases.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/README.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/SUMMARY.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/use-cases.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/how-it-works.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/requirements.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/install.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/testing.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/credits.md",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/lib.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/design.md",
+      "target": "file:src/stream.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/design.md",
+      "target": "file:src/ptb.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/design.md",
+      "target": "file:src/convert.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/design.md",
+      "target": "file:src/beats.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/design.md",
+      "target": "file:src/merge.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/design.md",
+      "target": "file:src/write.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/design.md",
+      "target": "file:src/out.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/stream.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/ptb.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/convert.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/beats.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/merge.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/write.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/out.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/beats.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/chord.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/convert.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/lib.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/log.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/merge.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/out.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/ptb.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/stream.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/time.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/write.rs",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "pipeline:.github/workflows/docs.yml",
+      "target": "config:docs/manual/book.toml",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "pipeline:.github/workflows/release.yml",
+      "target": "file:build-oxp.sh",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "pipeline:.github/workflows/fuzz.yml",
+      "target": "file:fuzz/seeds.sh",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "pipeline:.github/workflows/fuzz.yml",
+      "target": "config:fuzz/Cargo.toml",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:tests/contract.rs",
+      "type": "tested_by",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:tests/corpus.rs",
+      "type": "tested_by",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:tests/damaged_files.rs",
+      "type": "tested_by",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:tests/powertab_editor_files.rs",
+      "type": "tested_by",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:tests/read_write.rs",
+      "type": "tested_by",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/alternate_endings.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/barlines.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/bends.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/chord_diagrams.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/chordtext.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/directions.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/floating_text.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/guitar_ins.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/guitars.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/merge_multibar_rests.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/notes.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/positions.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/song_header.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/staves.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/tempo_markers.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/tremolo_bars.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/powertab_editor_files.rs",
+      "target": "file:fixtures/powertab-editor/volume_swells.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/alternate_endings.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/barlines.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/bends.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/chord_diagrams.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/chordtext.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/directions.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/floating_text.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/guitar_ins.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/guitars.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/merge_multibar_rests.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/notes.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/positions.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/song_header.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/staves.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/tempo_markers.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/tremolo_bars.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/damaged_files.rs",
+      "target": "file:fixtures/powertab-editor/volume_swells.ptb",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/corpus.rs",
+      "target": "file:tests/support/corpus.rs",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:fixtures/powertab-editor/NOTICE",
+      "target": "file:tests/powertab_editor_files.rs",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "document:fixtures/powertab-editor/NOTICE",
+      "target": "file:tests/damaged_files.rs",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/beats.rs",
+      "target": "file:src/log.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/beats.rs",
+      "target": "file:src/ptb.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/chord.rs",
+      "target": "file:src/ptb.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/convert.rs",
+      "target": "file:src/beats.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/convert.rs",
+      "target": "file:src/log.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/convert.rs",
+      "target": "file:src/ptb.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/beats.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/chord.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/convert.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/log.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/merge.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/out.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/ptb.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/stream.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/time.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/write.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/merge.rs",
+      "target": "file:src/convert.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/merge.rs",
+      "target": "file:src/log.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/ptb.rs",
+      "target": "file:src/out.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/ptb.rs",
+      "target": "file:src/stream.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/write.rs",
+      "target": "file:src/log.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/write.rs",
+      "target": "file:src/ptb.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:the-ptb-file",
+      "name": "The Power Tab File",
+      "description": "The format as it is stored: stream.rs reads the bytes (little-endian numbers and MFC's object lists, class tags and strings, every read checked against what the file claims), ptb.rs holds the whole file — the header, then two scores, each a list of guitars, chord diagrams, floating texts, guitar-ins, tempo markers, dynamics, alternate endings and systems — and out.rs writes the bytes back as Power Tab Editor 1.7 saved them, with MFC's numbering so Power Tab Editor 1.7 itself reads them.",
+      "nodeIds": [
+        "file:src/stream.rs",
+        "file:src/ptb.rs",
+        "file:src/out.rs"
+      ]
+    },
+    {
+      "id": "layer:the-score",
+      "name": "The Score",
+      "description": "Reading and writing the music: convert.rs turns each of the file's two scores into OxiGuitar's (guitars become tracks, bars shared by every track, guitar-ins place them on staves), beats.rs turns positions and rhythm slashes into beats with their effects, chord.rs spells Power Tab's chord names, time.rs gives note values and the rests that fill a bar, log.rs names what a file holds that the score can't carry, merge.rs joins the two scores into one row of bars, and write.rs lays the score back out as Power Tab's.",
+      "nodeIds": [
+        "file:src/convert.rs",
+        "file:src/beats.rs",
+        "file:src/chord.rs",
+        "file:src/time.rs",
+        "file:src/log.rs",
+        "file:src/merge.rs",
+        "file:src/write.rs"
+      ]
+    },
+    {
+      "id": "layer:plugin-interface",
+      "name": "Plugin Interface",
+      "description": "What OxiGuitar sees: the PowerTab plugin (powertab.oxp) loaded by the host, reading and writing the format, with the manifest that declares the ptb format and its \"ptab\" signature, so the files are recognised without loading the plugin.",
+      "nodeIds": [
+        "file:src/lib.rs",
+        "config:manifest.json"
+      ]
+    },
+    {
+      "id": "layer:fixtures",
+      "name": "Fixtures",
+      "description": "Power Tab Editor 2's own test files, copied unchanged from its repository (GPL-3.0-or-later, Cameron White and its contributors, credited in NOTICE): seventeen .ptb files, one per thing Power Tab holds — the song header, guitars, barlines, tempo markers, alternate endings, directions, staves, positions, notes, guitar-ins, chord names, chord diagrams, bends, floating text, multibar rests, volume swells and tremolo bars. The tests read them as Power Tab Editor 2's own tests say they read.",
+      "nodeIds": [
+        "document:fixtures/powertab-editor/NOTICE",
+        "file:fixtures/powertab-editor/alternate_endings.ptb",
+        "file:fixtures/powertab-editor/barlines.ptb",
+        "file:fixtures/powertab-editor/bends.ptb",
+        "file:fixtures/powertab-editor/chord_diagrams.ptb",
+        "file:fixtures/powertab-editor/chordtext.ptb",
+        "file:fixtures/powertab-editor/directions.ptb",
+        "file:fixtures/powertab-editor/floating_text.ptb",
+        "file:fixtures/powertab-editor/guitar_ins.ptb",
+        "file:fixtures/powertab-editor/guitars.ptb",
+        "file:fixtures/powertab-editor/merge_multibar_rests.ptb",
+        "file:fixtures/powertab-editor/notes.ptb",
+        "file:fixtures/powertab-editor/positions.ptb",
+        "file:fixtures/powertab-editor/song_header.ptb",
+        "file:fixtures/powertab-editor/staves.ptb",
+        "file:fixtures/powertab-editor/tempo_markers.ptb",
+        "file:fixtures/powertab-editor/tremolo_bars.ptb",
+        "file:fixtures/powertab-editor/volume_swells.ptb"
+      ]
+    },
+    {
+      "id": "layer:fuzzing",
+      "name": "Fuzzing",
+      "description": "The reader under any bytes: the read fuzz target (an error or a score that holds together, never a panic, a hang or an allocation of what the file claims; a score that reads writes as a file that reads), seeded from the repository's own fixtures, run with cargo-fuzz on nightly Rust, and fuzzed in CI on every pull request that touches it.",
+      "nodeIds": [
+        "file:fuzz/fuzz_targets/read.rs",
+        "file:fuzz/seeds.sh",
+        "document:fuzz/README.md",
+        "config:fuzz/Cargo.toml"
+      ]
+    },
+    {
+      "id": "layer:testing",
+      "name": "Testing",
+      "description": "How the plugin is checked: Power Tab Editor 2's test files read as its tests say they read, damaged copies refused without a panic, the round trip (what is written reads back), your own corpus, the contract suite through OxiGuitar's own plugin host, the corpus support shared with every OxiGuitar repository, the suite description, and the one command that runs every test.",
+      "nodeIds": [
+        "file:tests/powertab_editor_files.rs",
+        "file:tests/damaged_files.rs",
+        "file:tests/read_write.rs",
+        "file:tests/corpus.rs",
+        "file:tests/contract.rs",
+        "file:tests/support/corpus.rs",
+        "config:tests/suite.json",
+        "file:scripts/test-all.py"
+      ]
+    },
+    {
+      "id": "layer:build-ci-and-releases",
+      "name": "Build, CI and Releases",
+      "description": "How powertab.oxp is made and the repository guarded: build-oxp.sh packs the release file for the system it runs on (a universal one on macOS), Cargo.toml, clippy.toml, deny.toml and rustfmt.toml set the dependencies, lint, licence and format policy, CI checks format, lint, tests and licences on every pull request, the release workflow builds every target and makes the packages, the publish workflow tells the package repositories, Dependabot keeps the dependencies current, and apt-install.sh proves the .oxp into a real OxiGuitar.",
+      "nodeIds": [
+        "file:build-oxp.sh",
+        "config:Cargo.toml",
+        "config:clippy.toml",
+        "config:deny.toml",
+        "config:rustfmt.toml",
+        "config:.gitattributes",
+        "pipeline:.github/workflows/ci.yml",
+        "pipeline:.github/workflows/docs.yml",
+        "pipeline:.github/workflows/fuzz.yml",
+        "pipeline:.github/workflows/publish.yml",
+        "pipeline:.github/workflows/release.yml",
+        "config:.github/dependabot.yml",
+        "file:scripts/apt-install.sh"
+      ]
+    },
+    {
+      "id": "layer:project-docs",
+      "name": "Project Docs",
+      "description": "How the repository is run: what the plugin is (README), every version's changes (CHANGELOG), the standing rules for agent sessions (CLAUDE), how to contribute (CONTRIBUTING), the design decisions behind reading, writing and the port (design.md), the pull request template, and Git's line-ending policy for the fixtures.",
+      "nodeIds": [
+        "document:README.md",
+        "document:CHANGELOG.md",
+        "document:CLAUDE.md",
+        "document:CONTRIBUTING.md",
+        "document:docs/design.md",
+        "document:.github/pull_request_template.md"
+      ]
+    },
+    {
+      "id": "layer:user-manual",
+      "name": "User Manual",
+      "description": "The mdBook manual on GitHub Pages: how to use the plugin, its architecture and strategy, requirements and assumptions, installing, the features and their tests, testing, and credits — above all Brad Larsen, who made Power Tab Editor, and Cameron White and the Power Tab Editor 2 contributors, who kept its files readable.",
+      "nodeIds": [
+        "document:docs/manual/src/README.md",
+        "document:docs/manual/src/SUMMARY.md",
+        "document:docs/manual/src/use-cases.md",
+        "document:docs/manual/src/how-it-works.md",
+        "document:docs/manual/src/requirements.md",
+        "document:docs/manual/src/install.md",
+        "document:docs/manual/src/features.md",
+        "document:docs/manual/src/testing.md",
+        "document:docs/manual/src/credits.md",
+        "config:docs/manual/book.toml"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "What the Plugin Is",
+      "description": "oxiguitar-powertab lets OxiGuitar open and save songs in Power Tab — the format of Power Tab Editor 1.0 to 1.7 (.ptb), which Ultimate Guitar and other sites still host by the thousand. The plugin object (PowerTab in src/lib.rs) reads a file into OxiGuitar's score and writes it back, and manifest.json declares the ptb format with its \"ptab\" signature, so the host recognises the files without loading the plugin.",
+      "nodeIds": [
+        "document:README.md",
+        "file:src/lib.rs",
+        "config:manifest.json"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "The File as It Is Stored",
+      "description": "A .ptb file is Microsoft's MFC archive: stream.rs reads its bytes (little-endian numbers, object counts, class tags and strings), every read checked against what the file claims, so a file that ends early or claims more than it holds gives an error naming the offset, never a panic. ptb.rs holds the whole file — the \"ptab\" marker, the version (1.0 to 1.7), the header, then two scores (guitar and bass), each a list of guitars, chord diagrams, floating texts, guitar-ins, tempo markers, dynamics, alternate endings and systems. out.rs writes the bytes back with MFC's numbering, so Power Tab Editor 1.7 itself reads them.",
+      "nodeIds": [
+        "file:src/stream.rs",
+        "file:src/ptb.rs",
+        "file:src/out.rs"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Reading the Two Scores",
+      "description": "Power Tab keeps the guitar score and the bass score apart, each with its own systems; OxiGuitar's tracks share one row of bars. convert.rs turns each score into OxiGuitar's: a system's barlines sit at position indices, each staff has two voices of positions, and \"guitar in\" marks place guitars on staves (or on the rhythm slashes above them) from their position until changed. beats.rs turns each position into a beat — its notes, duration and effects — following Power Tab Editor 2's importer and its Guitar Pro 7 exporter where Power Tab's marks need a reading: bends and whammy dives as curves, artificial harmonics as a pitch above the note.",
+      "nodeIds": [
+        "file:src/convert.rs",
+        "file:src/beats.rs"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Chord Names and the Rest",
+      "description": "chord.rs spells Power Tab's chord names — a tonic, one of its fourteen formulas, modifications (sus4, add9 … #5) and a bass note, as Power Tab Editor 2's ChordName::buildDescription writes them — both ways: name() writes them, parse() reads them and the usual spellings besides. time.rs gives the note values (1 whole to 64 sixty-fourth) and the rests that fill a bar no one plays, longest first, in the values Power Tab has. log.rs names what a file holds that the score can't carry, one entry per kind, counted, with the first place it happened.",
+      "nodeIds": [
+        "file:src/chord.rs",
+        "file:src/time.rs",
+        "file:src/log.rs"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Joining the Two Scores",
+      "description": "merge.rs joins the guitar score and the bass score into one: the guitar score's bars, header and tempo, and every track of both. When both have the same bars the bass tracks are simply added; when they repeat differently, both are first written out as they play (OxiGuitar's own playing order, no repeats, endings or jumps left), so each bar of one meets the bar the other plays with it.",
+      "nodeIds": [
+        "file:src/merge.rs"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Writing Back",
+      "description": "write.rs lays OxiGuitar's score back out as Power Tab's, the reverse of reading: tracks become staves (three a system, two scores, six tracks), bars are grouped into lines of music, and every moment a beat starts gets a position shared by all the staves, so notes played together line up. ptb.rs writes the result in Power Tab Editor 1.7's form — a song, with Power Tab Editor's default fonts, tablature line spacing and fades — texts in Windows-1252, and out.rs writes the bytes. What is written reads back.",
+      "nodeIds": [
+        "file:src/write.rs",
+        "file:src/ptb.rs"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Power Tab Editor 2's Own Test Files",
+      "description": "The fixtures are Power Tab Editor 2's own test files, copied unchanged from its repository (GPL-3.0-or-later, Cameron White and its contributors, credited in NOTICE): seventeen .ptb files, one per thing Power Tab holds. tests/powertab_editor_files.rs reads each as Power Tab Editor 2's tests say it reads, in OxiGuitar's terms — the song header, guitars as tracks, barlines and signatures, tempo markers, alternate endings, directions, staves and dynamics, positions, notes, guitar-ins, chord names and diagrams, bends, floating text, multibar rests, volume swells and tremolo bars. tests/damaged_files.rs cuts them at every length and changes bytes thousands of times: a score or an error, never a panic.",
+      "nodeIds": [
+        "document:fixtures/powertab-editor/NOTICE",
+        "file:tests/powertab_editor_files.rs",
+        "file:tests/damaged_files.rs"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Fuzzing the Reader",
+      "description": "fuzz/fuzz_targets/read.rs feeds any bytes to the reader: an error or a score that holds together, never a panic, a hang or an allocation of what the file claims; and a score that reads writes as a file that reads. seeds.sh copies the repository's own fixtures into the corpus, so a fuzz run starts from files Power Tab Editor 2's tests say are valid. The fuzz workflow runs it for four minutes on every pull request that touches fuzz/.",
+      "nodeIds": [
+        "file:fuzz/fuzz_targets/read.rs",
+        "file:fuzz/seeds.sh",
+        "pipeline:.github/workflows/fuzz.yml"
+      ]
+    },
+    {
+      "order": 9,
+      "title": "The Round Trip and the Contract",
+      "description": "tests/read_write.rs checks that what is written reads back: Power Tab Editor 2's test files come back as they were read (or, where Power Tab's layout can't say it twice, settle after one trip), and a score using everything Power Tab holds comes back exactly. tests/corpus.rs runs your own corpus through the same checks. tests/contract.rs builds the crate as an .oxp file and checks it through OxiGuitar's own plugin host, as the app would load it. scripts/test-all.py runs every test with one command, on anyone's machine.",
+      "nodeIds": [
+        "file:tests/read_write.rs",
+        "file:tests/corpus.rs",
+        "file:tests/contract.rs",
+        "file:scripts/test-all.py"
+      ]
+    },
+    {
+      "order": 10,
+      "title": "How It Ships",
+      "description": "build-oxp.sh packs powertab.oxp for the system it runs on (a universal one on macOS); the release workflow builds every target and makes the packages, and on a published release the publish workflow tells the package repositories. CI guards every pull request: format, lint, tests on six systems, licences, and the .oxp proven into a real OxiGuitar by apt-install.sh. The design decisions — reading and writing 1.7's form, the port of Power Tab Editor 2, TuxGuitar's importer read as a second opinion, one plugin one format — are in docs/design.md.",
+      "nodeIds": [
+        "file:build-oxp.sh",
+        "pipeline:.github/workflows/release.yml",
+        "pipeline:.github/workflows/ci.yml",
+        "document:docs/design.md"
+      ]
+    }
+  ]
+}
