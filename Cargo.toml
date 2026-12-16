@@ -25,10 +25,10 @@ crate-type = ["lib"]
 oxp = []
 
 [dependencies]
-# OxiGuitar's SDK and score model, by git: interface 3.2 (OxiGuitar
-# 0.28.0 and later), the SDK of 0.29.0, whose manifests may name their
-# manual. Nothing of OxiGuitar's is on crates.io. The reader reads into the
-# core's model and converts it for the plugin interface.
+# OxiGuitar's SDK and score model, from its repository at the tag of its
+# newest release (the plugin interface the manifests ask for). Nothing of
+# OxiGuitar's is on crates.io.
+# The reader reads into the core's model and converts it for the plugin interface.
 oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.3" }
 oxiguitar-model = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.3", features = ["wire"] }
 # The order OxiGuitar plays bars in (repeats, endings, jumps): when the
