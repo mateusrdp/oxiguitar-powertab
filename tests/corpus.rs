@@ -33,7 +33,7 @@ fn reads(data: &[u8]) -> Result<Outcome, String> {
         return Err("reads with no track".into());
     }
     let read = oxiguitar_powertab_plugin::read(data).map_err(|e| e.message)?;
-    let crossed = wire::from_wire(read.score).map_err(|e| e.to_string())?;
+    let crossed = wire::from_wire(read.score)?;
     if crossed != score {
         return Err("the score changes crossing the plugin interface".into());
     }
