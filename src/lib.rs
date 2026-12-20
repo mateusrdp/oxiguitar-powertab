@@ -69,7 +69,7 @@ pub fn read_score(data: &[u8]) -> Result<(Score, Vec<LogEntry>), String> {
 
 /// Writes `score` as a Power Tab file, with what the file can't hold.
 pub fn write(score: &score::Score) -> Result<Written, Error> {
-    let score = wire::from_wire(score.clone()).map_err(|e| invalid(e.to_string()))?;
+    let score = wire::from_wire(score.clone()).map_err(invalid)?;
     let (data, losses) = write_score(&score);
     Ok(Written { data, losses })
 }
