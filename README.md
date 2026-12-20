@@ -18,7 +18,7 @@ In plain words: Power Tab Editor 1.7 (Brad Larsen, 2000) was for years one of th
 
 The picture is [`fixtures/powertab-editor/volume_swells.ptb`](fixtures/powertab-editor/volume_swells.ptb), one of Power Tab Editor 2's test files, opened in OxiGuitar.
 
-The file type is decided from the file's contents, never from its extension: OxiGuitar recognises a Power Tab file by its first bytes, `ptab`. It needs OxiGuitar 0.28 or later (plugin interface 3.2).
+The file type is decided from the file's contents, never from its extension: OxiGuitar recognises a Power Tab file by its first bytes, `ptab`. It needs OxiGuitar 0.29 or later (plugin interface 3.3).
 
 [docs/design.md](docs/design.md) says what is read and how, what is left out, and why.
 
