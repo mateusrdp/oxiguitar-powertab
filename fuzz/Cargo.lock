@@ -145,16 +145,16 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 
 [[package]]
 name = "oxiguitar-model"
-version = "0.29.3"
-source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.3#a2cd616b8236292a3c921aaffa1fef2c41b65cf5"
+version = "1.0.0"
+source = "git+https://github.com/mateusrdp/oxiguitar?tag=v1.0.0#1c6e60faf39e8c0870e91e22240bfe31c48b525e"
 dependencies = [
  "oxiguitar-plugin-api",
 ]
 
 [[package]]
 name = "oxiguitar-play"
-version = "0.29.3"
-source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.3#a2cd616b8236292a3c921aaffa1fef2c41b65cf5"
+version = "1.0.0"
+source = "git+https://github.com/mateusrdp/oxiguitar?tag=v1.0.0#1c6e60faf39e8c0870e91e22240bfe31c48b525e"
 dependencies = [
  "oxiguitar-model",
  "oxiguitar-plugin-api",
@@ -164,7 +164,7 @@ dependencies = [
 [[package]]
 name = "oxiguitar-plugin"
 version = "3.3.0"
-source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.3#a2cd616b8236292a3c921aaffa1fef2c41b65cf5"
+source = "git+https://github.com/mateusrdp/oxiguitar?tag=v1.0.0#1c6e60faf39e8c0870e91e22240bfe31c48b525e"
 dependencies = [
  "oxiguitar-plugin-api",
  "serde_json",
@@ -173,7 +173,7 @@ dependencies = [
 [[package]]
 name = "oxiguitar-plugin-api"
 version = "3.3.0"
-source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.3#a2cd616b8236292a3c921aaffa1fef2c41b65cf5"
+source = "git+https://github.com/mateusrdp/oxiguitar?tag=v1.0.0#1c6e60faf39e8c0870e91e22240bfe31c48b525e"
 dependencies = [
  "miniz_oxide",
  "postcard",
@@ -183,7 +183,7 @@ dependencies = [
 
 [[package]]
 name = "oxiguitar-powertab-fuzz"
-version = "0.1.1"
+version = "1.0.0"
 dependencies = [
  "libfuzzer-sys",
  "oxiguitar-powertab-plugin",
@@ -191,7 +191,7 @@ dependencies = [
 
 [[package]]
 name = "oxiguitar-powertab-plugin"
-version = "0.1.1"
+version = "1.0.0"
 dependencies = [
  "encoding_rs",
  "oxiguitar-model",

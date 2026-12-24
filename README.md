@@ -18,7 +18,7 @@ In plain words: Power Tab Editor 1.7 (Brad Larsen, 2000) was for years one of th
 
 The picture is [`fixtures/powertab-editor/volume_swells.ptb`](fixtures/powertab-editor/volume_swells.ptb), one of Power Tab Editor 2's test files, opened in OxiGuitar.
 
-The file type is decided from the file's contents, never from its extension: OxiGuitar recognises a Power Tab file by its first bytes, `ptab`. It needs OxiGuitar 0.29 or later (plugin interface 3.3).
+The file type is decided from the file's contents, never from its extension: OxiGuitar recognises a Power Tab file by its first bytes, `ptab`. It needs OxiGuitar 1.0 or later.
 
 [docs/design.md](docs/design.md) says what is read and how, what is left out, and why.
 
@@ -44,7 +44,7 @@ python3 scripts/test-all.py
 
 ## Build and test
 
-Rust 1.99 or later from [rustup](https://rustup.rs). The plugin SDK, the score model and the player's bar order come from OxiGuitar's repository by its git tag (`v0.29.0`); nothing of OxiGuitar's is on crates.io. No Rust library reads Power Tab files, so the reader is our own code, ported from [Power Tab Editor 2](https://github.com/powertab/powertabeditor)'s (GPL-3.0-or-later), with [encoding_rs](https://crates.io/crates/encoding_rs) for the texts.
+Rust 1.99 or later from [rustup](https://rustup.rs). The plugin SDK, the score model and the player's bar order come from OxiGuitar's repository by its git tag (`v1.0.0`); nothing of OxiGuitar's is on crates.io. No Rust library reads Power Tab files, so the reader is our own code, ported from [Power Tab Editor 2](https://github.com/powertab/powertabeditor)'s (GPL-3.0-or-later), with [encoding_rs](https://crates.io/crates/encoding_rs) for the texts.
 
 ```sh
 cargo test                  # the reader, and the plugin as an .oxp file
