@@ -30,6 +30,8 @@ The manual is at <https://mateusrdp.github.io/oxiguitar-powertab/>. Its source i
 
 Every [release](https://github.com/mateusrdp/oxiguitar-powertab/releases) holds a zip per system (Linux x86_64 and ARM64, Windows x86_64 and ARM64, macOS), a `.deb` and an `.rpm` for Linux, a per-user installer for Windows (no administrator needed), a `.pkg` for macOS, and a `SHA256SUMS` file. The [manual's install page](https://mateusrdp.github.io/oxiguitar-powertab/install.html) says which one to use and how to keep it updated.
 
+On macOS, Homebrew installs it too, from [our tap](https://github.com/mateusrdp/homebrew-oxiguitar): `brew install --cask oxiguitar-powertab`.
+
 You can also copy `powertab.oxp` from a zip into OxiGuitar's plugin folder by hand ([Installing](https://mateusrdp.github.io/oxiguitar-powertab/install.html)).
 
 Found a file it reads wrongly? Please [open an issue](https://github.com/mateusrdp/oxiguitar-powertab/issues/new) with the file if you can share it.
